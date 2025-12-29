@@ -1,0 +1,43 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+.about-left {
+  position: relative;
+}
+
+.about-divider {
+  height: 4px;
+  width: 100px;
+  background-color: var(--color-primary);
+  margin-top: 1rem;
+}
+
+.about-desc {
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.6;
+  margin-bottom: 3rem;
+}
+
+.about-quote-box {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+  padding: 3rem;
+  border-left: 8px solid #a8a59e;
+  border-top-right-radius: 2rem;
+}
+
+.about-quote {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-style: italic;
+}
+
+@media (min-width: 768px) {
+  .about-grid {
+    grid-template-columns: 5fr 7fr;
+  }
+}

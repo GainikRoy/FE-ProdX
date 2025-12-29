@@ -1,0 +1,19 @@
+.section-wrapper {
+  padding: 6rem 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.section-wrapper.dark {
+  background-color: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+.section-wrapper.light {
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+.wrapper-content {
+  width: 100%;
+}
