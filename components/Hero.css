@@ -22,6 +22,19 @@
   border: 1px solid rgba(228, 226, 221, 0.1);
   animation: pulse 10s infinite;
   pointer-events: none;
+  /* Composited on its own layer — this element is enormous, and without the
+     hint the browser repaints it into the page on every frame it animates. */
+  will-change: transform, opacity;
+  contain: strict;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-anim {
+    animation: none;
+  }
+  .hero-scroll {
+    animation: none;
+  }
 }
 
 .hero-bg-anim::after {

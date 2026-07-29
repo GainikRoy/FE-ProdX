@@ -37,6 +37,31 @@ export interface MarketStat {
   sub?: string;
 }
 
+export interface Symptom {
+  /** What the founder actually feels — experiential, second person. */
+  complaint: string;
+  /** The mechanism underneath it. */
+  cause: string;
+}
+
+export interface Contraindication {
+  condition: string;
+  advice: string;
+}
+
+export interface WorkProject {
+  name: string;
+  sector: string;
+  /** Short framing line — the story, not the feature list. */
+  headline: string;
+  /** How the engagement started. */
+  origin: string;
+  /** What we actually did. */
+  contribution: string[];
+  status: string;
+  url?: string;
+}
+
 export interface DetailedServiceContent {
   id: string;
   title: string;

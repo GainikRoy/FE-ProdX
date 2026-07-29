@@ -1,0 +1,22 @@
+.grid-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(228, 226, 221, var(--grid-opacity, 0.035)) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(228, 226, 221, var(--grid-opacity, 0.035)) 1px,
+      transparent 1px
+    );
+  background-size: var(--grid-size, 64px) var(--grid-size, 64px);
+}
+
+.grid-pattern--fade {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+}

@@ -9,7 +9,7 @@ const Problem: React.FC = () => {
     <SectionWrapper id="problem" variant="dark">
       <div className="problem-header">
         <h2 className="section-title">The Challenge</h2>
-        <p style={{opacity: 0.7, fontSize: '1.2rem'}}>Why most non-technical founders fail.</p>
+        <p style={{opacity: 0.7, fontSize: '1.2rem'}}>Why the first version is structurally hard to get built.</p>
       </div>
 
       <div className="problem-grid">

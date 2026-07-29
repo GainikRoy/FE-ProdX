@@ -1,0 +1,87 @@
+.symptoms-header {
+  max-width: 720px;
+  margin-bottom: 4rem;
+}
+
+.symptoms-eyebrow {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.symptoms-subtitle {
+  margin-top: 1rem;
+  font-size: 1.15rem;
+  font-weight: 300;
+  line-height: 1.6;
+  opacity: 0.7;
+}
+
+.symptoms-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(228, 226, 221, 0.15);
+}
+
+.symptom {
+  display: flex;
+  gap: 1.5rem;
+  padding: 2rem 0.5rem;
+  border-bottom: 1px solid rgba(228, 226, 221, 0.15);
+  transition: background 0.3s ease, padding-left 0.3s ease;
+}
+
+.symptom:hover {
+  background: rgba(228, 226, 221, 0.04);
+  padding-left: 1.25rem;
+}
+
+.symptom-index {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0.4;
+  padding-top: 0.4rem;
+}
+
+.symptom-body {
+  flex: 1;
+}
+
+.symptom-complaint {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.85rem;
+}
+
+.symptom-cause {
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.6;
+  opacity: 0.65;
+  max-width: 62ch;
+}
+
+.symptom-cause-label {
+  display: inline-block;
+  margin-right: 0.75rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.75;
+  vertical-align: 1px;
+}
+
+@media (min-width: 768px) {
+  .symptom-complaint {
+    font-size: 1.75rem;
+  }
+}

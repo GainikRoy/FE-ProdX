@@ -11,11 +11,25 @@ const Navbar: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
+    let frame = 0;
+
+    // Passive: tells the browser we will never preventDefault, so it can keep
+    // scrolling without waiting on this handler. Without it every scroll event
+    // blocks the compositor, which is the main cause of scroll jank.
+    // rAF-throttled so we read scrollY at most once per frame.
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        setIsScrolled(window.scrollY > 20);
+      });
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   // Handle hash scrolling when on home page

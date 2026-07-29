@@ -4,15 +4,31 @@
   left: 0;
   width: 100%;
   z-index: 100;
-  transition: all 0.3s ease;
+  /* Specific properties only. `transition: all` makes the browser watch every
+     animatable property on a fixed element that repaints during scroll. */
+  transition: padding 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
   padding: 2rem 0;
+  /* Own compositing layer so the bar isn't re-rasterised with the page. */
+  transform: translateZ(0);
+  will-change: padding, background-color;
 }
 
 .navbar.scrolled {
-  background-color: rgba(43, 43, 43, 0.95);
-  backdrop-filter: blur(10px);
+  /* Opaque enough to carry the bar on its own, so the backdrop blur is a small
+     refinement rather than the thing doing the work. A large radius here is
+     expensive: the browser re-blurs everything behind a full-width fixed
+     element on every scroll frame. */
+  background-color: rgba(43, 43, 43, 0.97);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   padding: 1rem 0;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar {
+    transition: none;
+  }
 }
 
 .nav-container {

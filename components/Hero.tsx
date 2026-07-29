@@ -2,11 +2,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { HERO_CONTENT } from '../constants';
 import { ChevronDown } from 'lucide-react';
+import GridPattern from './fx/GridPattern';
 import './Hero.css';
 
 const Hero: React.FC = () => {
   return (
     <section className="hero-section">
+      <GridPattern size={72} opacity={0.04} />
       <div className="hero-bg-anim"></div>
 
       <motion.h1
