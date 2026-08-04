@@ -17,8 +17,9 @@ const ALLOWED_DECK_TYPES = [
   'application/pdf',
   'application/vnd.ms-powerpoint',
   'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  'application/x-iwork-keynote-sffkeynote',
 ];
-const MAX_DECK_SIZE_BYTES = 25 * 1024 * 1024;
+const MAX_DECK_SIZE_BYTES = 20 * 1024 * 1024;
 
 const API_URL = process.env.NEXT_PUBLIC_INQUIRY_API_URL ?? '';
 
@@ -50,26 +51,21 @@ const StartBuildingForm: React.FC = () => {
 
       if (file && file.size > 0) {
         if (!ALLOWED_DECK_TYPES.includes(file.type)) {
-          throw new Error('Pitch deck must be a PDF, PPT, or PPTX file.');
+          throw new Error('Pitch deck must be a PDF, PowerPoint, or Keynote file.');
         }
         if (file.size > MAX_DECK_SIZE_BYTES) {
-          throw new Error('Pitch deck must be under 25MB.');
+          throw new Error('Pitch deck must be under 20MB.');
         }
 
-        const urlRes = await fetch(`${API_URL}/inbound/pitch-deck-upload-url`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ filename: file.name, content_type: file.type }),
-        });
-        if (!urlRes.ok) throw new Error('Could not prepare the file upload.');
-        const { upload_url, file_key } = await urlRes.json();
+        const uploadData = new FormData();
+        uploadData.set('file', file);
 
-        const putRes = await fetch(upload_url, {
-          method: 'PUT',
-          headers: { 'Content-Type': file.type },
-          body: file,
+        const uploadRes = await fetch(`${API_URL}/inbound/pitch-deck-upload`, {
+          method: 'POST',
+          body: uploadData,
         });
-        if (!putRes.ok) throw new Error('The pitch deck failed to upload.');
+        if (!uploadRes.ok) throw new Error('The pitch deck failed to upload.');
+        const { file_key } = await uploadRes.json();
         pitchDeckKey = file_key;
       }
 
@@ -176,8 +172,8 @@ const StartBuildingForm: React.FC = () => {
 
               <label className="start-building-field">
                 <span>Pitch deck</span>
-                <input type="file" name="pitch_deck" accept=".pdf,.ppt,.pptx" />
-                <span className="start-building-hint">Optional — PDF or PowerPoint, up to 25MB.</span>
+                <input type="file" name="pitch_deck" accept=".pdf,.ppt,.pptx,.key" />
+                <span className="start-building-hint">Optional — PDF, PowerPoint, or Keynote, up to 20MB.</span>
               </label>
 
               <label className="start-building-field">
