@@ -1,0 +1,36 @@
+.trusted-by {
+  padding: 2.5rem 0 4rem;
+  background-color: var(--color-bg);
+}
+
+.trusted-by-label {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 2rem;
+}
+
+.trusted-by-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.trusted-by-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+  letter-spacing: -0.4px;
+}
+
+.trusted-by-sector {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}

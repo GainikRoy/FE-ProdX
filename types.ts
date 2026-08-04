@@ -31,12 +31,6 @@ export interface EngagementOption {
   features: string[];
 }
 
-export interface MarketStat {
-  label: string;
-  value: string;
-  sub?: string;
-}
-
 export interface Symptom {
   /** What the founder actually feels — experiential, second person. */
   complaint: string;

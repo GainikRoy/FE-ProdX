@@ -1,23 +1,36 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+'use client';
 
+import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { lenisRef } from './SmoothScroll';
+
+/**
+ * Next.js's App Router doesn't expose the URL hash via any navigation hook
+ * (hash fragments never reach the server), so this reads window.location.hash
+ * directly on pathname change instead of react-router's useLocation().hash.
+ */
 export default function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const pathname = usePathname();
 
   useEffect(() => {
+    const hash = window.location.hash;
     if (hash) {
-        // If there is a hash, scroll to it
-        const element = document.getElementById(hash.replace('#', ''));
-        if (element) {
-            setTimeout(() => {
-                element.scrollIntoView({ behavior: 'smooth' });
-            }, 100);
-        }
+      const element = document.getElementById(hash.replace('#', ''));
+      if (element) {
+        setTimeout(() => {
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(element, { duration: 1 });
+          } else {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 100);
+      }
+    } else if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
     } else {
-        // Otherwise scroll to top
-        window.scrollTo(0, 0);
+      window.scrollTo(0, 0);
     }
-  }, [pathname, hash]);
+  }, [pathname]);
 
   return null;
 }

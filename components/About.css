@@ -1,43 +1,88 @@
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1.15fr 1fr;
   gap: 3rem;
-}
-
-.about-left {
-  position: relative;
-}
-
-.about-divider {
-  height: 4px;
-  width: 100px;
-  background-color: var(--color-primary);
-  margin-top: 1rem;
+  align-items: center;
 }
 
 .about-desc {
-  font-size: 1.5rem;
-  font-weight: 300;
+  font-size: 1.15rem;
   line-height: 1.6;
-  margin-bottom: 3rem;
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
 }
 
 .about-quote-box {
-  background-color: var(--color-primary);
-  color: var(--color-secondary);
-  padding: 3rem;
-  border-left: 8px solid #a8a59e;
-  border-top-right-radius: 2rem;
+  padding: 1.75rem 2rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
 }
 
 .about-quote {
-  font-size: 1.8rem;
-  font-weight: 700;
-  font-style: italic;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: -0.5px;
 }
 
-@media (min-width: 768px) {
+.about-visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  background: linear-gradient(135deg, #e2e2e2 0%, #f0eeec 45%, #d6d6d6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-visual::before,
+.about-visual::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+}
+
+.about-visual::before {
+  width: 55%;
+  height: 55%;
+  top: -10%;
+  left: -10%;
+  background: rgba(140, 140, 140, 0.4);
+}
+
+.about-visual::after {
+  width: 50%;
+  height: 50%;
+  bottom: -12%;
+  right: -8%;
+  background: rgba(43, 43, 43, 0.2);
+}
+
+.about-visual-badge {
+  position: relative;
+  z-index: 1;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-text-on-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.5px;
+  box-shadow: 0 8px 24px rgba(43, 43, 43, 0.25);
+}
+
+@media (max-width: 800px) {
   .about-grid {
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }

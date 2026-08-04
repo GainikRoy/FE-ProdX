@@ -1,0 +1,147 @@
+:root {
+  /* Brand colors carried over from the previous site — same two hues,
+     reapplied for a light-first template instead of a dark/cream inversion. */
+  --color-ink: #2b2b2b;
+  --color-ink-soft: rgba(43, 43, 43, 0.7);
+  --color-ink-muted: rgba(43, 43, 43, 0.55);
+  --color-ink-faint: rgba(43, 43, 43, 0.1);
+
+  --color-bg: #faf8f4;
+  --color-bg-alt: #efeae2;
+  --color-surface: #ffffff;
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-ink-soft);
+  --color-text-on-ink: #f5f2ec;
+  --color-border: rgba(43, 43, 43, 0.1);
+
+  --font-main: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-pill: 999px;
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  --shadow-soft: 0 20px 60px -24px rgba(43, 43, 43, 0.18);
+  --shadow-pill: 0 2px 10px rgba(43, 43, 43, 0.06);
+
+  --max-width: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* No native `scroll-behavior: smooth` — Lenis (see SmoothScroll.tsx) owns
+     smooth scrolling. Native smooth-scroll animates window.scrollTo on its
+     own timeline; running both at once means two systems fight over the
+     scroll position every frame, which is what actually reads as "slow". */
+  /* `clip` behaves like `hidden` for overflow but does not turn the element
+     into a scroll container — which is what silently breaks position: sticky
+     and makes scroll-anchoring misbehave. */
+  overflow-x: clip;
+}
+
+body {
+  position: relative;
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: clip;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Whole-page paper grain. Fixed + masked-fade so it reads strongest over the
+   hero and quietens further down the page, rather than a flat uniform tint.
+   Pure CSS/SVG — no image asset, no JS, negligible paint cost since it's a
+   static tiled background rather than a live filter on real DOM content. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mask-image: linear-gradient(to bottom, black 0%, black 12%, transparent 65%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 12%, transparent 65%);
+}
+
+/* Anchored sections would otherwise land under the fixed navbar. */
+.section-wrapper,
+[id] {
+  scroll-margin-top: 6.5rem;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-faint);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-muted);
+}
+
+/* Utilities */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.eyebrow-label {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.section-title {
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1.08;
+  color: var(--color-ink);
+}
+
+.section-subtitle {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--color-text-muted);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+}

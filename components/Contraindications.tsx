@@ -1,17 +1,15 @@
 import React from 'react';
 import SectionWrapper from './SectionWrapper';
 import { CONTRAINDICATIONS, CONTRA_CONTENT } from '../constants';
-import BorderBeam from './fx/BorderBeam';
+import Pill from './ui/Pill';
 import './Contraindications.css';
 
 const Contraindications: React.FC = () => {
   return (
-    <SectionWrapper id="contraindications" variant="dark">
+    <SectionWrapper id="contraindications" variant="tint">
       <div className="contra-box" role="note" aria-label="Contraindications">
-        <BorderBeam duration={9} size={2} />
-
         <div className="contra-head">
-          <span className="contra-eyebrow">{CONTRA_CONTENT.eyebrow}</span>
+          <Pill>{CONTRA_CONTENT.eyebrow}</Pill>
           <h2 className="contra-title">{CONTRA_CONTENT.title}</h2>
         </div>
 

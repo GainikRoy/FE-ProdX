@@ -1,4 +1,4 @@
-import { NavItem, ProcessStep, Feature, ServiceColumn, EngagementOption, MarketStat, DetailedServiceContent, WorkProject, Symptom, Contraindication } from './types';
+import { NavItem, ProcessStep, Feature, ServiceColumn, EngagementOption, DetailedServiceContent, WorkProject, Symptom, Contraindication } from './types';
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '/', isExternal: false },
@@ -84,9 +84,6 @@ export const CONTRAINDICATIONS: Contraindication[] = [
     advice: "We can sharpen a conviction, cut it down and make it real. We cannot supply one."
   }
 ];
-
-/** Retained for the diagnosis copy referenced elsewhere. */
-export const PROBLEM_POINTS = SYMPTOMS.map((s) => s.cause);
 
 export const WORK_CONTENT = {
   eyebrow: "Evidence",
@@ -283,31 +280,3 @@ export const CONTACT_INFO = {
   subtitle: "Ready to launch?"
 };
 
-/**
- * Unsourced market statistics were removed — "90% failure rate without a tech
- * partner" and similar are unverifiable and read as marketing. Replaced with
- * facts about our own work, which we can stand behind.
- *
- * Note: the Market component is not currently rendered on the homepage.
- */
-export const MARKET_STATS: MarketStat[] = [
-  { label: "Products Shipped", value: "8", sub: "Idea To Live Software" },
-  { label: "Still Running", value: "100%", sub: "Deployment & Uptime" },
-  { label: "Sectors", value: "7", sub: "One Method" },
-  { label: "You Own", value: "Day 1", sub: "Code, IP & Designs" }
-];
-
-export const BUSINESS_MODEL: Feature[] = [
-  {
-    title: "Direct Partnership",
-    description: "We work directly with founders, eliminating middle-management bloat and ensuring pure technical execution."
-  },
-  {
-    title: "Value-Based Pricing",
-    description: "Our pricing reflects the value we deliver in speed and quality, not just hours logged on a timesheet."
-  },
-  {
-    title: "Success Aligned",
-    description: "Our goal is your successful launch. We structure our engagement to prioritize shipping working software."
-  }
-];

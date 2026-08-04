@@ -1,112 +1,149 @@
-.navbar {
+.navbar-shell {
   position: fixed;
-  top: 0;
+  top: 1.25rem;
   left: 0;
   width: 100%;
   z-index: 100;
-  /* Specific properties only. `transition: all` makes the browser watch every
-     animatable property on a fixed element that repaints during scroll. */
-  transition: padding 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-  padding: 2rem 0;
-  /* Own compositing layer so the bar isn't re-rasterised with the page. */
-  transform: translateZ(0);
-  will-change: padding, background-color;
-}
-
-.navbar.scrolled {
-  /* Opaque enough to carry the bar on its own, so the backdrop blur is a small
-     refinement rather than the thing doing the work. A large radius here is
-     expensive: the browser re-blurs everything behind a full-width fixed
-     element on every scroll frame. */
-  background-color: rgba(43, 43, 43, 0.97);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  padding: 1rem 0;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .navbar {
-    transition: none;
-  }
-}
-
-.nav-container {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  padding: 0 1.5rem;
+}
+
+.navbar-pill {
+  display: flex;
   align-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 960px;
+  padding: 0.7rem 0.9rem 0.7rem 1.4rem;
+  border-radius: var(--radius-pill);
+  background: rgba(250, 248, 244, 0.85);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .nav-logo {
-  font-size: 1.5rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: var(--color-secondary);
-  letter-spacing: -1px;
+  color: var(--color-ink);
+  letter-spacing: -0.5px;
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
-  gap: 2.5rem;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 1;
+  justify-content: center;
 }
 
 .nav-item {
-  color: var(--color-secondary);
-  opacity: 0.7;
-  font-size: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-soft);
+  font-size: 0.88rem;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: opacity 0.3s;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  white-space: nowrap;
 }
 
 .nav-item:hover {
-  opacity: 1;
+  background-color: var(--color-bg-alt);
+  color: var(--color-ink);
+}
+
+.nav-cta {
+  padding: 0.65rem 1.4rem !important;
+  font-size: 0.88rem !important;
+  white-space: nowrap;
 }
 
 .mobile-toggle {
   display: none;
-  background: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-left: auto;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-text-on-ink);
   border: none;
-  color: var(--color-secondary);
   cursor: pointer;
+}
+
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 43, 43, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 150;
 }
 
 .mobile-menu {
   position: fixed;
   top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background-color: var(--color-primary);
+  right: 0;
+  width: min(85vw, 360px);
+  height: 100%;
+  background: var(--color-bg);
+  z-index: 151;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  gap: 2rem;
-  z-index: 101;
+  gap: 1.5rem;
+  padding: 2rem 2.5rem;
+  box-shadow: -20px 0 60px rgba(43, 43, 43, 0.15);
 }
 
 .mobile-close {
   position: absolute;
-  top: 2rem;
-  right: 2rem;
+  top: 1.5rem;
+  right: 1.5rem;
   background: none;
   border: none;
-  color: var(--color-secondary);
+  color: var(--color-ink);
   cursor: pointer;
 }
 
 .mobile-link {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--color-secondary);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.mobile-cta {
+  margin-top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (max-width: 768px) {
-  .nav-links {
+  .nav-links,
+  .nav-cta {
     display: none;
   }
   .mobile-toggle {
-    display: block;
+    display: flex;
+  }
+  .navbar-pill {
+    padding: 0.6rem;
+  }
+  .nav-logo {
+    padding-left: 0.6rem;
   }
 }

@@ -4,16 +4,21 @@
   position: relative;
 }
 
-.section-wrapper.dark {
-  background-color: var(--color-primary);
-  color: var(--color-secondary);
+.section-wrapper.base {
+  background-color: var(--color-bg);
 }
 
-.section-wrapper.light {
-  background-color: var(--color-secondary);
-  color: var(--color-primary);
+.section-wrapper.tint {
+  background-color: var(--color-bg-alt);
 }
 
 .wrapper-content {
   width: 100%;
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .section-wrapper {
+    padding: 4rem 0;
+  }
 }

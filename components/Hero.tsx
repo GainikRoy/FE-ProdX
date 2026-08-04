@@ -1,41 +1,48 @@
+'use client';
+
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { HERO_CONTENT } from '../constants';
-import { ChevronDown } from 'lucide-react';
-import GridPattern from './fx/GridPattern';
+import GradientBlur from './ui/GradientBlur';
+import Pill from './ui/Pill';
+import Button from './ui/Button';
 import './Hero.css';
 
 const Hero: React.FC = () => {
+  const reduce = useReducedMotion();
+  const initial = reduce ? undefined : { opacity: 0, y: 16 };
+  const animate = reduce ? undefined : { opacity: 1, y: 0 };
+
   return (
     <section className="hero-section">
-      <GridPattern size={72} opacity={0.04} />
-      <div className="hero-bg-anim"></div>
+      <GradientBlur />
+
+      <motion.div initial={initial} animate={animate} transition={{ duration: 0.6 }}>
+        <Pill className="hero-eyebrow">ProdXStudio for founders</Pill>
+      </motion.div>
 
       <motion.h1
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        initial={initial}
+        animate={animate}
+        transition={{ duration: 0.7, delay: 0.08 }}
         className="hero-title"
       >
         {HERO_CONTENT.title}
       </motion.h1>
 
       <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
+        initial={initial}
+        animate={animate}
+        transition={{ duration: 0.7, delay: 0.16 }}
         className="hero-subtitle"
       >
         {HERO_CONTENT.subtitle}
       </motion.p>
 
-      <motion.div
-         initial={{ opacity: 0 }}
-         animate={{ opacity: 1 }}
-         transition={{ delay: 1 }}
-         className="hero-scroll"
-      >
-        <ChevronDown size={32} color="#e4e2dd" />
+      <motion.div initial={initial} animate={animate} transition={{ duration: 0.7, delay: 0.24 }}>
+        <Button href="/start-building?ref=hero" className="hero-cta">
+          {HERO_CONTENT.cta}
+        </Button>
       </motion.div>
     </section>
   );

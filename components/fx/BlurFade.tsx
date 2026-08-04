@@ -1,24 +1,20 @@
+'use client';
+
 import React from 'react';
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, useReducedMotion, type Variants } from 'motion/react';
 
 interface BlurFadeProps {
   children: React.ReactNode;
   className?: string;
-  /** Seconds to wait before animating in. */
   delay?: number;
-  /** Vertical travel in px. */
   offset?: number;
-  /** Blur radius in px at rest. */
   blur?: number;
-  /** Fraction of the element that must be visible before it fires. */
   amount?: number;
   as?: 'div' | 'section' | 'li';
 }
 
 /**
  * Entrance transition: opacity + slight rise + a short blur pull.
- * Ported from Magic UI's BlurFade, rewritten for framer-motion without Tailwind.
- *
  * Honours prefers-reduced-motion by rendering the resting state immediately.
  */
 const BlurFade: React.FC<BlurFadeProps> = ({
@@ -53,8 +49,6 @@ const BlurFade: React.FC<BlurFadeProps> = ({
       variants={variants}
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
       onAnimationComplete={() => setAnimating(false)}
-      // Hint only while the animation is live. Left on permanently, will-change
-      // keeps the element on its own layer and wastes memory on every card.
       style={animating ? { willChange: 'opacity, transform, filter' } : undefined}
     >
       {children}

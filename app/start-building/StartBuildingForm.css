@@ -1,0 +1,114 @@
+.start-building-section {
+  padding: 9rem 0 6rem;
+  min-height: 100vh;
+}
+
+.start-building-header {
+  max-width: 640px;
+  margin: 0 auto 3rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.start-building-card {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 2.5rem;
+}
+
+.start-building-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.start-building-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.start-building-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.start-building-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.start-building-field input,
+.start-building-field select,
+.start-building-field textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  resize: vertical;
+}
+
+.start-building-field input:focus,
+.start-building-field select:focus,
+.start-building-field textarea:focus {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 1px;
+}
+
+.start-building-hint {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.start-building-error {
+  font-size: 0.85rem;
+  color: #b3261e;
+}
+
+.start-building-form .ui-btn {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+.start-building-form .ui-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.start-building-success {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.start-building-success h2 {
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .start-building-card {
+    padding: 1.75rem 1.25rem;
+  }
+  .start-building-row {
+    grid-template-columns: 1fr;
+  }
+}

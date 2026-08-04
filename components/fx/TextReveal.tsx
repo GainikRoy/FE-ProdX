@@ -1,12 +1,12 @@
+'use client';
+
 import React from 'react';
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, useReducedMotion, type Variants } from 'motion/react';
 
 interface TextRevealProps {
   text: string;
   className?: string;
-  /** Seconds between each word. */
   stagger?: number;
-  /** Seconds to wait before the first word. */
   delay?: number;
 }
 
@@ -27,22 +27,10 @@ const word: Variants = {
 };
 
 /**
- * Word-by-word reveal on scroll-into-view.
- *
- * Magic UI's TextReveal drives this from scroll progress inside a sticky
- * container. That hijacks the scroll position, which is the wrong trade on a
- * business site — so this fires once on entry and staggers instead. Same
- * "surfacing" read, no scroll capture.
- *
- * Words rest at low opacity rather than zero so the layout never reflows and
- * the line stays legible if JS is slow.
+ * Word-by-word reveal on scroll-into-view. Fires once on entry rather than
+ * driving off scroll progress, so it never hijacks the scroll position.
  */
-const TextReveal: React.FC<TextRevealProps> = ({
-  text,
-  className,
-  stagger = 0.045,
-  delay = 0,
-}) => {
+const TextReveal: React.FC<TextRevealProps> = ({ text, className, stagger = 0.045, delay = 0 }) => {
   const reduce = useReducedMotion();
 
   if (reduce) {

@@ -1,6 +1,6 @@
 .hero-section {
   position: relative;
-  height: 100vh;
+  min-height: 100vh;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -8,79 +8,36 @@
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  padding: 0 1rem;
+  padding: 8rem 1.5rem 4rem;
+  gap: 1.75rem;
 }
 
-.hero-bg-anim {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 80vw;
-  height: 80vw;
-  border-radius: 50%;
-  border: 1px solid rgba(228, 226, 221, 0.1);
-  animation: pulse 10s infinite;
-  pointer-events: none;
-  /* Composited on its own layer — this element is enormous, and without the
-     hint the browser repaints it into the page on every frame it animates. */
-  will-change: transform, opacity;
-  contain: strict;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-bg-anim {
-    animation: none;
-  }
-  .hero-scroll {
-    animation: none;
-  }
-}
-
-.hero-bg-anim::after {
-  content: '';
-  position: absolute;
-  top: 10%;
-  left: 10%;
-  right: 10%;
-  bottom: 10%;
-  border-radius: 50%;
-  border: 1px solid rgba(228, 226, 221, 0.05);
-}
-
-@keyframes pulse {
-  0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; }
-  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
-  100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; }
+.hero-eyebrow {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-title {
-  font-size: clamp(3rem, 10vw, 8rem);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -2px;
-  margin-bottom: 2rem;
   position: relative;
-  z-index: 10;
+  z-index: 1;
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -2px;
+  max-width: 16ch;
+  color: var(--color-ink);
 }
 
 .hero-subtitle {
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
-  font-weight: 300;
-  opacity: 0.8;
-  max-width: 800px;
-  margin-bottom: 3rem;
-  line-height: 1.4;
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  color: var(--color-text-muted);
+  max-width: 640px;
+  line-height: 1.5;
 }
 
-.hero-scroll {
-  position: absolute;
-  bottom: 3rem;
-  opacity: 0.5;
-  animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(10px); }
+.hero-cta {
+  position: relative;
+  z-index: 1;
 }
