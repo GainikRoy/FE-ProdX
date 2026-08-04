@@ -10,13 +10,7 @@ import Engagement from '../components/Engagement';
 import WhyUs from '../components/WhyUs';
 import Contact from '../components/Contact';
 
-/**
- * Same clinical arc as before: symptoms -> what treatment is -> how it runs
- * -> evidence -> contraindications -> dosage -> close. Most of these sections
- * have no client-only hooks and render as Server Components; only Hero,
- * Symptoms and Work pull in client-side motion (via BlurFade/TextReveal),
- * so this page ships noticeably less client JS than the old SPA did.
- */
+
 export default function HomePage() {
   return (
     <>
