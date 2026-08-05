@@ -12,7 +12,7 @@
   background-color: var(--color-ink);
   color: var(--color-text-on-ink);
   border-radius: var(--radius-lg);
-  padding: 5.5rem 0 2rem;
+  padding: 6rem 0 2rem;
 }
 
 /* Soft glow behind the headline, echoing the hero's monochrome gradient
@@ -28,6 +28,19 @@
   height: min(60vw, 640px);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(245, 242, 236, 0.08) 0%, rgba(245, 242, 236, 0) 70%);
+  pointer-events: none;
+}
+
+.contact-section::after {
+  content: '';
+  position: absolute;
+  right: -9rem;
+  bottom: -14rem;
+  width: 28rem;
+  height: 28rem;
+  border: 1px solid rgba(245, 242, 236, 0.1);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3.5rem rgba(245, 242, 236, 0.025), 0 0 0 7rem rgba(245, 242, 236, 0.018);
   pointer-events: none;
 }
 
@@ -56,41 +69,46 @@
   margin-top: 1rem;
   font-size: 1.15rem;
   color: rgba(245, 242, 236, 0.65);
-  max-width: 32ch;
+  max-width: 36ch;
 }
 
 .contact-actions {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 1.5rem;
-  margin-top: 2.5rem;
-  margin-bottom: 4rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2.25rem;
 }
 
+.contact-primary-btn,
 .contact-email-btn {
+  min-height: 3rem;
+}
+
+.contact-primary-btn {
   background-color: var(--color-text-on-ink) !important;
   color: var(--color-ink) !important;
 }
 
-.social-links {
-  display: flex;
-  gap: 0.75rem;
+.contact-email-btn {
+  color: var(--color-text-on-ink) !important;
+  border-color: rgba(245, 242, 236, 0.34) !important;
 }
 
-.social-btn {
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  border: 1px solid rgba(245, 242, 236, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.25s ease;
+.contact-email-btn:hover {
+  border-color: rgba(245, 242, 236, 0.68) !important;
+  background-color: rgba(245, 242, 236, 0.08) !important;
 }
 
-.social-btn:hover {
-  background-color: rgba(245, 242, 236, 0.1);
+.contact-reassurance {
+  max-width: 48ch;
+  margin-top: 1.35rem;
+  margin-bottom: 4rem;
+  color: rgba(245, 242, 236, 0.5);
+  font-size: 0.88rem;
+  line-height: 1.55;
 }
 
 .footer-bottom {
@@ -111,12 +129,26 @@
   gap: 1.5rem;
 }
 
+.footer-note {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
 @media (max-width: 640px) {
   .contact-shell {
     padding: 0 1rem 1rem;
   }
   .contact-section {
-    padding: 4rem 0 1.5rem;
+    padding: 4.5rem 0 1.5rem;
+  }
+  .contact-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .contact-actions .ui-btn {
+    width: min(100%, 21rem);
   }
   .footer-bottom {
     flex-direction: column;

@@ -10,8 +10,8 @@ const Solution: React.FC = () => {
   return (
     <SectionWrapper id="services" variant="base">
       <div className="solution-header">
-        <h2 className="section-title">Our Services</h2>
-        <p className="section-subtitle">End-to-end product development for startups.</p>
+        <h2 className="section-title">How we can help</h2>
+        <p className="section-subtitle">Practical support across the product journey, from early thinking to launch and beyond.</p>
       </div>
 
       <div className="services-grid">

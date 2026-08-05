@@ -1,6 +1,41 @@
 .ui-card {
+  position: relative;
+  overflow: hidden;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 2rem;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 18px 45px -38px rgba(43, 43, 43, 0.42);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* Magic UI-style Magic Card glow, kept deliberately subtle for the paper palette. */
+.ui-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(400px circle at 50% 0%, rgba(43, 43, 43, 0.11), transparent 42%);
+  transition: opacity 0.35s ease;
+}
+
+.ui-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  .ui-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(43, 43, 43, 0.18);
+    box-shadow: 0 24px 55px -32px rgba(43, 43, 43, 0.33);
+  }
+
+  .ui-card:hover::before { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-card { transition: none; }
+  .ui-card:hover { transform: none; }
 }

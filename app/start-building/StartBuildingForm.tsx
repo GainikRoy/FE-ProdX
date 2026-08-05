@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import Pill from '../../components/ui/Pill';
-import '../../components/ui/Button.css';
+import { motion, useReducedMotion } from 'motion/react';
+import { ArrowRight, Check } from 'lucide-react';
+import AnimatedGridPattern from '../../components/ui/AnimatedGridPattern';
 import './StartBuildingForm.css';
 
 const STAGE_OPTIONS = [
@@ -19,9 +20,21 @@ const ALLOWED_DECK_TYPES = [
   'application/vnd.openxmlformats-officedocument.presentationml.presentation',
   'application/x-iwork-keynote-sffkeynote',
 ];
+const ALLOWED_DECK_EXTENSIONS = ['pdf', 'ppt', 'pptx', 'key'];
 const MAX_DECK_SIZE_BYTES = 20 * 1024 * 1024;
 
-const API_URL = process.env.NEXT_PUBLIC_INQUIRY_API_URL ?? '';
+const API_URL = (process.env.NEXT_PUBLIC_INQUIRY_API_URL ?? '').replace(/\/+$/, '');
+
+const getFileExtension = (fileName: string) => fileName.split('.').pop()?.toLowerCase() ?? '';
+
+const getResponseError = async (response: Response, fallback: string) => {
+  try {
+    const body = (await response.json()) as { message?: string; detail?: string; error?: string };
+    return body.message ?? body.detail ?? body.error ?? fallback;
+  } catch {
+    return fallback;
+  }
+};
 
 const StartBuildingForm: React.FC = () => {
   const searchParams = useSearchParams();
@@ -30,9 +43,17 @@ const StartBuildingForm: React.FC = () => {
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const reduceMotion = useReducedMotion();
+  const rise = (delay = 0) => ({
+    initial: reduceMotion ? false : { opacity: 0, y: 22, filter: 'blur(7px)' },
+    animate: reduceMotion ? undefined : { opacity: 1, y: 0, filter: 'blur(0px)' },
+    transition: { duration: 0.62, delay, ease: [0.22, 1, 0.36, 1] },
+  });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === 'submitting') return;
+
     const form = e.currentTarget;
     const data = new FormData(form);
 
@@ -46,11 +67,18 @@ const StartBuildingForm: React.FC = () => {
     setErrorMsg('');
 
     try {
+      if (!API_URL) {
+        throw new Error('The enquiry form is not configured yet. Please email us directly at hello@prodxstudio.com.');
+      }
+
       let pitchDeckKey: string | null = null;
       const file = data.get('pitch_deck') as File | null;
 
       if (file && file.size > 0) {
-        if (!ALLOWED_DECK_TYPES.includes(file.type)) {
+        const extension = getFileExtension(file.name);
+        // Some browsers leave File.type blank for Keynote and PowerPoint files,
+        // so accept either a recognised MIME type or a recognised file extension.
+        if (!ALLOWED_DECK_TYPES.includes(file.type) && !ALLOWED_DECK_EXTENSIONS.includes(extension)) {
           throw new Error('Pitch deck must be a PDF, PowerPoint, or Keynote file.');
         }
         if (file.size > MAX_DECK_SIZE_BYTES) {
@@ -64,9 +92,12 @@ const StartBuildingForm: React.FC = () => {
           method: 'POST',
           body: uploadData,
         });
-        if (!uploadRes.ok) throw new Error('The pitch deck failed to upload.');
-        const { file_key } = await uploadRes.json();
-        pitchDeckKey = file_key;
+        if (!uploadRes.ok) {
+          throw new Error(await getResponseError(uploadRes, 'The pitch deck could not be uploaded. Please try again or submit without it.'));
+        }
+        const { file_key: fileKey } = (await uploadRes.json()) as { file_key?: string };
+        if (!fileKey) throw new Error('The pitch deck upload did not return a file reference. Please try again.');
+        pitchDeckKey = fileKey;
       }
 
       const res = await fetch(`${API_URL}/inbound/founder-inquiry`, {
@@ -86,35 +117,48 @@ const StartBuildingForm: React.FC = () => {
         }),
       });
 
-      if (!res.ok) throw new Error('Submission failed');
+      if (!res.ok) {
+        throw new Error(await getResponseError(res, 'Your enquiry could not be sent. Please try again or email us directly.'));
+      }
 
       setStatus('success');
       form.reset();
     } catch (err) {
       setStatus('error');
-      setErrorMsg(err instanceof Error ? err.message : 'Something went wrong — try again, or email us directly.');
+      setErrorMsg(
+        err instanceof TypeError
+          ? 'We could not reach the enquiry service. Please check your connection and try again, or email us directly at hello@prodxstudio.com.'
+          : err instanceof Error
+            ? err.message
+            : 'Something went wrong — please try again, or email us directly at hello@prodxstudio.com.',
+      );
     }
   };
 
   return (
     <section className="start-building-section">
-      <div className="container">
-        <div className="start-building-header">
-          <Pill>Start Building</Pill>
-          <h1 className="section-title">Tell us what you&apos;re building.</h1>
-          <p className="section-subtitle">
-            One working session on your idea. You leave with a written MVP scope and a build estimate — yours to
-            keep, whether or not we end up working together.
-          </p>
-        </div>
+      <AnimatedGridPattern className="start-building-grid" />
+      <div className="container start-building-layout">
+        <motion.header className="start-building-header" {...rise()}>
+          <p className="start-building-kicker">A working session for founders</p>
+          <h1>Start with a scope,<br /><em>not a contract.</em></h1>
+          <p className="start-building-lede">Bring an idea, rough brief, or deck. We’ll help turn it into a clear MVP plan, build estimate, and stronger foundation for a funding conversation.</p>
+          <div className="start-building-outcomes" aria-label="What you will leave with">
+            {['A focused MVP plan', 'Technical direction', 'A funding-ready narrative'].map((item) => (
+              <span key={item}><Check size={16} /> {item}</span>
+            ))}
+          </div>
+          <p className="start-building-note">We usually reply within two business days.</p>
+        </motion.header>
 
-        <div className="start-building-card">
+        <motion.div className="start-building-card" {...rise(0.12)}>
           {status === 'success' ? (
             <div className="start-building-success">
-              <h2 className="section-title" style={{ fontSize: '1.75rem' }}>
+              <p className="start-building-kicker">Request received</p>
+              <h2>
                 Thanks — we&apos;ll be in touch.
               </h2>
-              <p className="section-subtitle">We usually reply within a couple of business days.</p>
+              <p>We’ll review what you’ve shared and get back to you within two business days.</p>
             </div>
           ) : (
             <form className="start-building-form" onSubmit={handleSubmit}>
@@ -123,76 +167,43 @@ const StartBuildingForm: React.FC = () => {
                 <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
               </div>
 
-              <div className="start-building-row">
-                <label className="start-building-field">
-                  <span>Name</span>
-                  <input type="text" name="name" required />
-                </label>
-                <label className="start-building-field">
-                  <span>Email</span>
-                  <input type="email" name="email" required />
-                </label>
+              <div className="start-building-group">
+                <p>01 · About you</p>
+                <div className="start-building-row">
+                  <label className="start-building-field"><span>Name</span><input type="text" name="name" required disabled={status === 'submitting'} /></label>
+                  <label className="start-building-field"><span>Email</span><input type="email" name="email" required disabled={status === 'submitting'} /></label>
+                </div>
+                <label className="start-building-field"><span>WhatsApp number <small>Optional</small></span><input type="tel" name="whatsapp" disabled={status === 'submitting'} /></label>
               </div>
 
-              <div className="start-building-row">
-                <label className="start-building-field">
-                  <span>WhatsApp number</span>
-                  <input type="tel" name="whatsapp" placeholder="Optional" />
-                </label>
-                <label className="start-building-field">
-                  <span>Startup name</span>
-                  <input type="text" name="startup_name" placeholder="Optional" />
-                </label>
+              <div className="start-building-group">
+                <p>02 · About the business</p>
+                <div className="start-building-row">
+                  <label className="start-building-field"><span>Startup name <small>Optional</small></span><input type="text" name="startup_name" disabled={status === 'submitting'} /></label>
+                  <label className="start-building-field"><span>Stage</span><select name="stage" defaultValue="" disabled={status === 'submitting'}><option value="" disabled>Select one</option>{STAGE_OPTIONS.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}</select></label>
+                </div>
+                <label className="start-building-field"><span>Industry <small>Optional</small></span><input type="text" name="industry" placeholder="e.g. HR tech, travel, wellness" disabled={status === 'submitting'} /></label>
               </div>
 
-              <div className="start-building-row">
-                <label className="start-building-field">
-                  <span>Stage</span>
-                  <select name="stage" defaultValue="">
-                    <option value="" disabled>
-                      Select one
-                    </option>
-                    {STAGE_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="start-building-field">
-                  <span>Industry</span>
-                  <input type="text" name="industry" placeholder="e.g. HR tech, travel, wellness" />
-                </label>
+              <div className="start-building-group">
+                <p>03 · The opportunity</p>
+                <label className="start-building-field"><span>What are you building?</span><textarea name="building_description" rows={4} required disabled={status === 'submitting'} /></label>
+                <label className="start-building-field"><span>How can we help? <small>Optional</small></span><textarea name="how_can_we_help" rows={3} defaultValue={serviceHint ? `Interested in: ${serviceHint}` : ''} disabled={status === 'submitting'} /></label>
               </div>
 
-              <label className="start-building-field">
-                <span>What are you building?</span>
-                <textarea name="building_description" rows={4} required />
-              </label>
+              <div className="start-building-group start-building-upload">
+                <p>04 · Supporting material</p>
+                <label className="start-building-field"><span>Pitch deck <small>Optional</small></span><input type="file" name="pitch_deck" accept=".pdf,.ppt,.pptx,.key" disabled={status === 'submitting'} /><span className="start-building-hint">PDF, PowerPoint, or Keynote · up to 20MB</span></label>
+              </div>
 
-              <label className="start-building-field">
-                <span>Pitch deck</span>
-                <input type="file" name="pitch_deck" accept=".pdf,.ppt,.pptx,.key" />
-                <span className="start-building-hint">Optional — PDF, PowerPoint, or Keynote, up to 20MB.</span>
-              </label>
+              {status === 'error' && <p className="start-building-error" role="alert">{errorMsg}</p>}
 
-              <label className="start-building-field">
-                <span>How can we help?</span>
-                <textarea
-                  name="how_can_we_help"
-                  rows={3}
-                  defaultValue={serviceHint ? `Interested in: ${serviceHint}` : ''}
-                />
-              </label>
-
-              {status === 'error' && <p className="start-building-error">{errorMsg}</p>}
-
-              <button type="submit" className="ui-btn ui-btn-primary" disabled={status === 'submitting'}>
-                {status === 'submitting' ? 'Sending…' : 'Send'}
+              <button type="submit" className="start-building-submit" disabled={status === 'submitting'}>
+                {status === 'submitting' ? 'Sending…' : <>Send your scope request <ArrowRight size={18} /></>}
               </button>
             </form>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

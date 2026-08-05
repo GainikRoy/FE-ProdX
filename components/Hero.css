@@ -40,4 +40,52 @@
 .hero-cta {
   position: relative;
   z-index: 1;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.32) 48%, transparent 76%);
+  transform: translateX(-130%);
+  animation: hero-button-shimmer 4.8s ease-in-out infinite;
+}
+
+.hero-path {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(43, 43, 43, 0.1);
+  border-radius: var(--radius-pill);
+  background: rgba(250, 248, 244, 0.56);
+  box-shadow: 0 10px 30px -20px rgba(43, 43, 43, 0.35);
+  backdrop-filter: blur(8px);
+  color: var(--color-ink-soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero-path i {
+  color: var(--color-ink-muted);
+  font-style: normal;
+}
+
+@keyframes hero-button-shimmer {
+  0%, 55% { transform: translateX(-130%); }
+  78%, 100% { transform: translateX(130%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta::after { animation: none; }
+}
+
+@media (max-width: 420px) {
+  .hero-path { gap: 0.4rem; font-size: 0.68rem; }
 }

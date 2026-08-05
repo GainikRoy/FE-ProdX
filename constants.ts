@@ -1,24 +1,24 @@
-import { NavItem, ProcessStep, Feature, ServiceColumn, EngagementOption, DetailedServiceContent, WorkProject, Symptom, Contraindication } from './types';
+import { NavItem, ProcessStep, Feature, ServiceColumn, EngagementOption, DetailedServiceContent, WorkProject, Symptom, Contraindication, MarketBrand } from './types';
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '/', isExternal: false },
-  { label: 'Symptoms', href: '/#symptoms', isExternal: true },
-  { label: 'Treatment', href: '/#process', isExternal: true },
-  { label: 'Evidence', href: '/#work', isExternal: true },
+  { label: 'What We Do', href: '/#roles', isExternal: true },
+  { label: 'Our Work', href: '/#work', isExternal: true },
+  { label: 'How We Work', href: '/#how-we-work', isExternal: true },
   { label: 'Engagement', href: '/#engagement', isExternal: true },
   { label: 'Contact', href: '/#contact', isExternal: true },
 ];
 
 export const HERO_CONTENT = {
-  title: "We Build Tech For Startups",
-  subtitle: "ProdXStudio is your fractional product team. We partner with founders to validate, build, and launch MVPs without the overhead.",
-  cta: "Start Building"
+  title: "Your CTO, product team, and growth partner—from day one.",
+  subtitle: "Product strategy, engineering, automation, and capital readiness—in one embedded team.",
+  cta: "Start with a scope"
 };
 
 export const ABOUT_CONTENT = {
-  title: "The Product Studio",
-  description: "Building a startup is hard. Building the tech shouldn't be. We are a team of ex-founders, CTOs, and product engineers who act as your technical co-founder. We don't just write code; we build businesses.",
-  tagline: "Your Vision. Our Execution."
+  title: "Your product studio",
+  description: "Building a startup asks a lot of you. We bring together former founders, CTOs, and product engineers to help turn an early idea into a product you can grow with. From the first decision to the first launch, we work alongside you.",
+  tagline: "Your vision, brought to life together."
 };
 
 /**
@@ -30,27 +30,27 @@ export const ABOUT_CONTENT = {
  * into a quiz.
  */
 export const SYMPTOMS_CONTENT = {
-  eyebrow: "Symptoms",
-  title: "Recognise any of these?",
-  subtitle: "Four complaints we hear from founders in the first ten minutes of a call. Each one has a cause that isn't your fault."
+  eyebrow: "Common challenges",
+  title: "Does any of this feel familiar?",
+  subtitle: "These are common moments for founders navigating an early product. A clearer path is possible."
 };
 
 export const SYMPTOMS: Symptom[] = [
   {
-    complaint: "You cannot tell whether you are behind.",
-    cause: "Nobody on the project is accountable for the outcome, so there is no honest baseline to measure against — only status updates."
+    complaint: "It is hard to see how the product is really progressing.",
+    cause: "Without shared ownership and a clear baseline, progress can be difficult to measure beyond status updates."
   },
   {
-    complaint: "Every new feature takes longer than the last one.",
-    cause: "Technical debt compounding. Shortcuts don't announce themselves; they show up as a slope you only notice months in."
+    complaint: "New features are taking more effort than expected.",
+    cause: "Early shortcuts can gradually add complexity, making each new step feel heavier over time."
   },
   {
-    complaint: "You get exactly what you asked for, and it isn't right.",
-    cause: "Agencies are paid to agree. The commercial model rewards building the brief, and pushing back on scope costs them money."
+    complaint: "The build is moving forward, but it no longer feels quite right.",
+    cause: "A brief is only a starting point. The strongest products make room for thoughtful questions as the work takes shape."
   },
   {
-    complaint: "The bill arrives before the proof does.",
-    cause: "A full-time technical team is expensive and slow to hire. Salary and equity are spent long before there is anything to show an investor."
+    complaint: "You are investing before you have enough evidence to feel confident.",
+    cause: "Building an in-house team takes time and commitment before there is a product to test with customers or share with investors."
   }
 ];
 
@@ -61,43 +61,57 @@ export const SYMPTOMS: Symptom[] = [
  * nobody reads a drug label's exclusions and feels they are being sold to.
  */
 export const CONTRA_CONTENT = {
-  eyebrow: "Contraindications",
-  title: "Do not take if",
-  footnote: "If you are in one of these four, we will say so on the first call. The first call is where we both find out."
+  eyebrow: "A good fit",
+  title: "When we may not be the right partner",
+  footnote: "An early conversation helps us both decide whether there is a useful way to work together. If there is a better path for you, we’ll be candid about it."
 };
 
 export const CONTRAINDICATIONS: Contraindication[] = [
   {
     condition: "You already have a technical co-founder",
-    advice: "If someone on your team owns the architecture and loses sleep over it, you need hands, not a partner. Hire engineers directly — it is cheaper."
+    advice: "If your team already has strong technical leadership, an internal hire or specialist support may be a better fit than a product-studio partnership."
   },
   {
     condition: "You want a spec executed exactly as written",
-    advice: "We push back on scope, and that argument is most of the value. If the plan is genuinely settled, you are paying us for friction you do not want."
+    advice: "Our process is most valuable when there is room to explore priorities together. If every detail is already settled, a delivery-focused team may serve you better."
   },
   {
     condition: "You need seats inside your process",
-    advice: "We work as a team against an outcome. Staff augmentation into an existing engineering org is not what we are built for."
+    advice: "We work as a focused team around a shared outcome. For embedded staff augmentation, a different model is likely to be more useful."
   },
   {
     condition: "You are still looking for the idea",
-    advice: "We can sharpen a conviction, cut it down and make it real. We cannot supply one."
+    advice: "We can help test and shape a promising direction. If you are still exploring possibilities, an idea-discovery phase may be the best place to begin."
   }
 ];
 
 export const WORK_CONTENT = {
-  eyebrow: "Evidence",
-  title: "Three case outcomes",
-  subtitle: "One full course, one acute intervention, one long-term result. Every product below is running in the market today.",
-  footnote: "Alongside builds in hospitality, retail, travel and local commerce."
+  eyebrow: "Selected work",
+  title: "Products and platforms we’ve helped bring to market",
+  subtitle: "From founder-led products to multi-brand commerce, each engagement began with a different challenge and a shared ambition to make progress.",
+  footnote: "A selection of work across wellness, hiring, travel, and direct-to-consumer commerce."
 };
 
 export const WORK_PROJECTS: WorkProject[] = [
   {
+    name: "mHealth.ai",
+    sector: "Corporate Wellness",
+    headline: "A wellness platform designed for the needs of modern organisations.",
+    origin: "We helped shape the scope and build a platform that could meet the expectations of corporate buyers and their teams.",
+    contribution: [
+      "Stepathon challenges, teleconsultation, nutrition and mindfulness programmes",
+      "A rewards economy and challenge-based incentives",
+      "Closed communities for CXO and HR members",
+      "Employer-facing analytics, plus iOS and Android apps"
+    ],
+    status: "Live, serving corporate clients",
+    url: "https://mhealth.ai/"
+  },
+  {
     name: "Bizyl",
     sector: "HR Tech",
-    headline: "Hiring tools match words. The founder wanted to match ability.",
-    origin: "Arrived as an idea. We interrogated the premise, cut the scope, and structured it into something buildable.",
+    headline: "Helping hiring teams look beyond keywords and better understand ability.",
+    origin: "We worked from an early idea to define a focused, practical product direction.",
     contribution: [
       "A skill matrix converting every CV and job description into one shared structure — weighted categories, core skills, atomic sub-skills",
       "Applicant tracking built on skill hierarchy matching rather than keyword search",
@@ -108,53 +122,82 @@ export const WORK_PROJECTS: WorkProject[] = [
     url: "https://www.bizyl.com/"
   },
   {
+    name: "Hoppity",
+    sector: "Travel",
+    headline: "Curated travel experiences, made easier to discover and plan.",
+    origin: "We created a travel-guide experience that helps people explore thoughtfully curated trips and offbeat itineraries across India.",
+    contribution: [
+      "A focused travel discovery experience",
+      "Curated itinerary and experience browsing",
+      "A flexible foundation for growing travel content",
+      "A simple journey from inspiration to enquiry"
+    ],
+    status: "Live and in market",
+    url: "https://www.hoppity.in/"
+  },
+  {
+    name: "D2C Commerce Platform",
+    sector: "Retail & Commerce",
+    headline: "A flexible commerce foundation for distinct consumer brands.",
+    origin: "We created D2C shopping platforms that give each brand its own expression while supporting the essentials of a modern online store.",
+    contribution: [
+      "Brand-led storefronts for Supplemart, Otakukulture, NutriExpert, Lucien Bags, and Cherish Jewels",
+      "Product discovery and collection journeys",
+      "Mobile-first shopping and checkout experiences",
+      "A reusable platform foundation for ongoing growth"
+    ],
+    status: "Live across five D2C brands"
+  },
+  {
     name: "Sarya",
     sector: "Travel",
-    headline: "It didn't need building. It needed saving.",
-    origin: "Inherited partway to launch — running on infrastructure the business couldn't afford, carrying debt the team couldn't clear.",
+    headline: "A product with potential that needed a steadier path to launch.",
+    origin: "We joined partway through the journey to simplify the infrastructure, reduce technical complexity, and help the team move forward with confidence.",
     contribution: [
-      "Re-architected to cut infrastructure spend",
-      "Paid down the technical debt blocking delivery",
+      "Re-architected to reduce infrastructure spend",
+      "Addressed technical debt that was slowing delivery",
       "Reinforced and re-scoped the product direction",
       "Took over deployment and uptime"
     ],
-    status: "Rescued and rebuilt",
-    url: "https://sarya.app/"
-  },
-  {
-    name: "mHealth.ai",
-    sector: "Corporate Wellness",
-    headline: "A wellness idea that had to survive enterprise procurement.",
-    origin: "Arrived as an idea. We shaped the scope and built toward a platform that corporate buyers would actually adopt.",
-    contribution: [
-      "Stepathon challenges, teleconsultation, nutrition and mindfulness programmes",
-      "A rewards economy and challenge-based incentives",
-      "Closed communities for CXO and HR members",
-      "Employer-facing analytics, plus iOS and Android apps"
-    ],
-    status: "Live, serving corporate clients",
-    url: "https://mhealth.ai/"
+    status: "Reworked and relaunched"
   }
+];
+
+export const MARKET_BRANDS: MarketBrand[] = [
+  { name: 'mHealth.ai', sector: 'Corporate Wellness', url: 'https://mhealth.ai/', logo: 'https://mhealth.ai/favicon.ico', mark: 'm' },
+  { name: 'Bizyl', sector: 'HR Tech', url: 'https://www.bizyl.com/', logo: 'https://www.bizyl.com/favicon.ico', mark: 'B' },
+  { name: 'Hoppity', sector: 'Travel', url: 'https://www.hoppity.in/', logo: '/brands/hoppity.png', mark: 'H' },
+  { name: 'Supplemart', sector: 'D2C Commerce', url: 'https://supplemart.in/', logo: '/brands/supplemart.avif', mark: 'S' },
+  { name: 'Otakukulture', sector: 'D2C Commerce', url: 'https://otakukulture.in/', logo: '/brands/otakukulture.avif', mark: 'O' },
+  { name: 'NutriExpert', sector: 'D2C Commerce', url: 'https://nutriexpert.in/', logo: '/brands/nutriexpert.avif', mark: 'N' },
+  { name: 'Lucien Bags', sector: 'D2C Commerce', url: 'https://lucienbags.com/', logo: '/brands/lucien-bags.avif', mark: 'L' },
+  { name: 'Cherish Jewels', sector: 'D2C Commerce', url: 'https://cherishjewels.in/', logo: '/brands/cherish-jewels.webp', mark: 'C' },
 ];
 
 export const SERVICES: ServiceColumn[] = [
   {
     id: 'strategy',
     title: "Strategy",
-    description: "We help you refine your idea, define your MVP scope, and plan your go-to-market technical strategy.",
+    description: "We help you clarify your idea, focus your MVP, and plan a practical technical path to market.",
     details: ["Product Discovery", "Technical Feasibility", "Roadmapping"]
   },
   {
     id: 'design',
     title: "Design",
-    description: "User-centric design that converts. We build prototypes to validate assumptions before writing a single line of code.",
+    description: "Human-centred design that makes your product easier to understand and use. We prototype early to learn before development begins.",
     details: ["UI/UX Design", "Prototyping", "User Testing"]
   },
   {
     id: 'development',
     title: "Development",
-    description: "High-velocity engineering. We build scalable, secure, and robust applications using modern tech stacks.",
+    description: "Thoughtful engineering for scalable, secure applications, built with modern technology and your next stage in mind.",
     details: ["Web & Mobile Apps", "MVP Development", "Scalable Architecture"]
+  },
+  {
+    id: 'funding',
+    title: "Fundraising",
+    description: "Capital readiness and relevant introductions through trusted partners—grounded in the product, traction, and stage you are actually at.",
+    details: ["Funding-Source Mapping", "Pitch & Narrative Support", "Relevant Partner Introductions"]
   }
 ];
 
@@ -218,14 +261,34 @@ export const DETAILED_SERVICES: Record<string, DetailedServiceContent> = {
       'Post-Launch Bug Support'
     ],
     cta: 'Start Coding'
+  },
+  funding: {
+    id: 'funding',
+    title: 'Fundraising',
+    heroTitle: 'Get Funded',
+    heroSubtitle: 'Build the case before you raise the round.',
+    intro: 'We help founders become fundable before fundraising starts: clarify the product story, prepare the technical narrative, and identify relevant capital sources. When there is genuine fit, we make thoughtful introductions through the partner network we have built over time.',
+    offerings: [
+      { title: 'Funding-Source Mapping', description: 'Identifying funding sources and partners that match the stage, sector, and shape of your business.' },
+      { title: 'Pitch Deck & Narrative Refinement', description: 'Sharpening the product, technical story, numbers, and ask for real investor conversations.' },
+      { title: 'Fundraising Strategy', description: 'Round sizing, timing, and target list built around your actual traction, not a generic playbook.' },
+      { title: 'Relevant Partner Introductions', description: 'Thoughtful introductions to founders, operators, and funds when the opportunity and timing genuinely align.' }
+    ],
+    deliverables: [
+      'Refined Pitch Deck',
+      'Investor Target List',
+      'Warm Introductions',
+      'Fundraising Narrative Doc'
+    ],
+    cta: 'Talk To Us'
   }
 };
 
 export const PROCESS_STEPS: ProcessStep[] = [
-  { number: "01", title: "Discovery", description: "We deep dive into your business model and your users, define the leanest possible MVP — and decide whether there is a build worth doing." },
-  { number: "02", title: "Design", description: "We create high-fidelity prototypes. You see exactly what we're building before we build it." },
-  { number: "03", title: "Build", description: "Agile development sprints. We ship features weekly so you can test with real users immediately." },
-  { number: "04", title: "Launch", description: "We handle deployment, infrastructure, and hand-off. We support you until you're ready to hire in-house." },
+  { number: "01", title: "Discover", description: "We learn about your business, customers, and goals, then define a focused MVP and a clear way forward." },
+  { number: "02", title: "Design", description: "We create detailed prototypes so you can see, discuss, and refine the product before development begins." },
+  { number: "03", title: "Build", description: "We work in steady, collaborative sprints, sharing progress often and learning from real users along the way." },
+  { number: "04", title: "Launch", description: "We take care of deployment and infrastructure, then support a thoughtful handover when you are ready to grow in-house." },
 ];
 
 /**
@@ -233,50 +296,49 @@ export const PROCESS_STEPS: ProcessStep[] = [
  * which each model applies rather than recommending one ("Best for...").
  */
 export const ENGAGEMENT_CONTENT = {
-  eyebrow: "Dosage",
-  title: "Three ways to pay us",
-  subtitle: "You own the code, the IP and the designs from day one — in every model."
+  eyebrow: "Ways to work together",
+  title: "Flexible engagement models",
+  subtitle: "In every model, you own the code, IP, and designs from day one."
 };
 
 export const ENGAGEMENT_MODELS: EngagementOption[] = [
   {
     title: "Fixed Scope",
-    subtitle: "When the build is defined",
+    subtitle: "For a clearly defined project",
     features: ["Defined Deliverables", "Fixed Budget", "4-8 Week Timeline", "Clear Roadmap"]
   },
   {
     title: "Retainer",
-    subtitle: "When the work is ongoing",
+    subtitle: "For ongoing product work",
     features: ["Dedicated Team", "Monthly Fee", "Continuous Iteration", "Scale as needed"]
   },
   {
     title: "Co-Build",
-    subtitle: "Offered, not applied for",
+    subtitle: "For select long-term partnerships",
     features: ["Reduced cash, in exchange for a stake in the outcome", "Long-term Commitment", "CTO-as-a-Service"]
   }
 ];
 
 export const WHY_US: Feature[] = [
   {
-    title: "Founder Mindset",
-    description: "We've founded companies. We treat your money like it's ours."
+    title: "Founder perspective",
+    description: "Having built companies ourselves, we understand the care and trade-offs behind every early decision."
   },
   {
-    title: "Speed to Market",
-    description: "We ship weekly from the first sprint, so you are testing against real users while a hire would still be on notice period."
+    title: "Thoughtful momentum",
+    description: "We share progress regularly, helping you learn from real users and make informed decisions as the product evolves."
   },
   {
-    title: "No Bloat",
-    description: "We focus on the features that matter. No over-engineering."
+    title: "Focused by design",
+    description: "We prioritise the features that create the most value, keeping the product clear and purposeful."
   },
   {
-    title: "Transparent",
-    description: "You own the code, the IP, and the designs from Day 1."
+    title: "Clear ownership",
+    description: "You own the code, IP, and designs from day one."
   }
 ];
 
 export const CONTACT_INFO = {
   email: "hello@prodxstudio.com",
-  subtitle: "Ready to launch?"
+  subtitle: "Have an idea in motion? We’d love to hear about it."
 };
-

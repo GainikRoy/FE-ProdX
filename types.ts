@@ -56,6 +56,14 @@ export interface WorkProject {
   url?: string;
 }
 
+export interface MarketBrand {
+  name: string;
+  sector: string;
+  url?: string;
+  logo: string;
+  mark: string;
+}
+
 export interface DetailedServiceContent {
   id: string;
   title: string;

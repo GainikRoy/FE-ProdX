@@ -12,9 +12,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'ProdXStudio — Your Fractional Product Team',
+  title: 'ProdXStudio — Your CTO, Product Team, and Growth Partner',
   description:
-    'ProdXStudio is your fractional product team. We partner with founders to validate, build, and launch MVPs without the overhead.',
+    'Product strategy, engineering, automation, and investor readiness—in one embedded team from day one.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -9,8 +9,8 @@ const WhyUs: React.FC = () => {
       <div className="why-layout">
         <div className="why-left">
           <div className="why-sticky">
-            <h2 className="section-title">Why Us?</h2>
-            <p className="section-subtitle">We are partners, not just vendors.</p>
+            <h2 className="section-title">Why work with us?</h2>
+            <p className="section-subtitle">A collaborative product partner from first idea to first launch.</p>
           </div>
         </div>
 

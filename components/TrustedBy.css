@@ -15,9 +15,67 @@
 
 .trusted-by-item {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.5rem;
   white-space: nowrap;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.trusted-by-item:hover {
+  background: var(--color-surface);
+  transform: translateY(-2px);
+}
+
+.trusted-by-item-static {
+  cursor: default;
+}
+
+.trusted-by-item-static:hover {
+  background: transparent;
+  transform: none;
+}
+
+.trusted-by-logo-frame {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  border-radius: 0.42rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.trusted-by-logo,
+.trusted-by-logo-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.trusted-by-logo {
+  z-index: 1;
+  padding: 0.08rem;
+  object-fit: contain;
+  background: transparent;
+}
+
+.trusted-by-logo-fallback {
+  display: grid;
+  place-items: center;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.trusted-by-item > span:last-child {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
 .trusted-by-name {
