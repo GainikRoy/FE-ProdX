@@ -22,7 +22,7 @@ export const ABOUT_CONTENT = {
 };
 
 /**
- * Clinical frame, part one: SYMPTOMS.
+ * Clinical frame, part one.
  *
  * `complaint` is what the founder actually experiences — second person,
  * specific, and true. `cause` is the mechanism underneath it. Symptoms must
