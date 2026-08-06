@@ -8,8 +8,8 @@ const Process: React.FC = () => {
   return (
     <SectionWrapper id="process" variant="tint">
       <div className="process-header">
-        <h2 className="section-title">Our Process</h2>
-        <p className="section-subtitle">From concept to launch in 4 steps.</p>
+        <h2 className="section-title">A clear, collaborative process</h2>
+        <p className="section-subtitle">From first conversation to launch, we make each step visible and considered.</p>
       </div>
 
       <div className="process-grid">

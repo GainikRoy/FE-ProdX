@@ -1,0 +1,37 @@
+.animated-grid-pattern {
+  position: absolute;
+  inset: -20%;
+  overflow: hidden;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(43, 43, 43, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 43, 43, 0.075) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 58% 48% at 50% 46%, black, transparent 74%);
+  -webkit-mask-image: radial-gradient(ellipse 58% 48% at 50% 46%, black, transparent 74%);
+  opacity: 0.72;
+  transform: perspective(500px) rotateX(58deg) translateY(-8%);
+  transform-origin: center;
+}
+
+.animated-grid-square {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  background: rgba(43, 43, 43, 0.09);
+  animation: grid-square-pulse 8s ease-in-out infinite;
+}
+
+.square-one { left: 29%; top: 38%; animation-delay: -1s; }
+.square-two { left: 57%; top: 28%; animation-delay: -3.2s; }
+.square-three { left: 67%; top: 57%; animation-delay: -5s; }
+.square-four { left: 38%; top: 64%; animation-delay: -6.7s; }
+
+@keyframes grid-square-pulse {
+  0%, 100% { opacity: 0; transform: scale(0.8); }
+  48% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-grid-square { animation: none; opacity: 0.28; }
+}
