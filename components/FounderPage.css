@@ -52,11 +52,19 @@
 .case-card-featured { background: var(--color-bg-alt); }
 .case-card-topline { display: flex; justify-content: space-between; align-items: center; color: var(--color-ink-muted); font-size: .7rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
 .case-card-topline a { padding: .35rem; color: var(--color-ink); }
+.case-link-toggle { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--color-border); border-radius: 50%; background: transparent; color: var(--color-ink); cursor: pointer; transition: background .2s ease, transform .25s ease; }
+.case-link-toggle:hover { background: rgba(43,43,43,.06); }
+.case-link-toggle[aria-expanded='true'] { transform: rotate(180deg); }
 .case-card h3 { margin-top: 3.8rem; font-size: clamp(1.8rem, 3vw, 2.7rem); letter-spacing: -.065em; }
 .case-headline { margin-top: .65rem !important; max-width: 38ch; color: var(--color-ink); font-size: 1rem; font-weight: 650; line-height: 1.35; }
 .case-origin { max-width: 56ch; margin-top: .9rem !important; color: var(--color-text-muted); font-size: .9rem; line-height: 1.5; }
 .case-card ul { display: none; }
-.case-status { margin-top: auto; padding-top: 1.6rem; color: var(--color-ink-muted); font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.case-card-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.6rem; }
+.case-status { color: var(--color-ink-muted); font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.case-link-panel { overflow: hidden; }
+.case-link-panel > div { display: flex; flex-wrap: wrap; gap: .55rem; padding-top: 1rem; }
+.case-link-panel a { display: inline-flex; align-items: center; gap: .25rem; border-bottom: 1px solid var(--color-border); padding-bottom: .15rem; color: var(--color-ink); font-size: .75rem; font-weight: 700; transition: border-color .2s ease; }
+.case-link-panel a:hover { border-color: var(--color-ink); }
 
 .operating-section { padding: 8rem 0; }
 .operating-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; }
@@ -127,6 +135,7 @@
   .case-grid, .engagement-options { grid-template-columns: 1fr; }
   .case-card { min-height: 280px; }
   .case-card h3 { margin-top: 2.5rem; }
+  .case-card-footer { align-items: flex-start; flex-direction: column; }
   .operating-layout, .outcomes-layout { gap: 3rem; }
   .operating-sticky { position: static; }
   .engagement-option { min-height: 0; border-right: 0; border-bottom: 1px solid var(--color-border); }

@@ -1,9 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Check, MoveRight } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, MoveRight } from 'lucide-react';
 import { ENGAGEMENT_MODELS, MARKET_BRANDS, WORK_PROJECTS } from '../constants';
 import AnimatedGridPattern from './ui/AnimatedGridPattern';
 import Marquee from './ui/Marquee';
@@ -41,6 +41,7 @@ const OUTCOMES = [
 
 const FounderPage: React.FC = () => {
   const reduceMotion = useReducedMotion();
+  const [expandedProject, setExpandedProject] = useState<string | null>(null);
   const rise = (delay = 0) => ({
     initial: reduceMotion ? false : { opacity: 0, y: 24, filter: 'blur(8px)' },
     whileInView: reduceMotion ? undefined : { opacity: 1, y: 0, filter: 'blur(0px)' },
@@ -69,7 +70,7 @@ const FounderPage: React.FC = () => {
           <motion.div className="founder-hero-foot" initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.58, ease: [0.22, 1, 0.36, 1] }}>
             <p>Product strategy, engineering, automation, and capital readiness—in one embedded team.</p>
             <Link href="/start-building?ref=hero" className="founder-primary-cta">
-              Start with a scope <ArrowRight size={18} />
+              Let&apos;s shape what&apos;s next <ArrowRight size={18} />
             </Link>
           </motion.div>
         </div>
@@ -124,10 +125,22 @@ const FounderPage: React.FC = () => {
               <motion.article key={project.name} className={`case-card ${index === 0 ? 'case-card-featured' : ''}`} {...rise(index * 0.08)}>
                 <div className="case-card-topline">
                   <span>{project.sector}</span>
-                  {project.url && (
+                  {project.url && !project.links?.length && (
                     <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name}`}>
                       <ArrowUpRight size={18} />
                     </a>
+                  )}
+                  {project.links?.length && (
+                    <button
+                      type="button"
+                      className="case-link-toggle"
+                      aria-expanded={expandedProject === project.name}
+                      aria-controls={`${project.name.toLowerCase().replaceAll(' ', '-')}-links`}
+                      aria-label={`Show links for ${project.name}`}
+                      onClick={() => setExpandedProject(expandedProject === project.name ? null : project.name)}
+                    >
+                      <ChevronDown size={18} />
+                    </button>
                   )}
                 </div>
                 <h3>{project.name}</h3>
@@ -136,7 +149,25 @@ const FounderPage: React.FC = () => {
                 <ul>
                   {project.contribution.slice(0, 3).map((item) => <li key={item}>{item}</li>)}
                 </ul>
-                <span className="case-status">{project.status}</span>
+                <div className="case-card-footer">
+                  <span className="case-status">{project.status}</span>
+                </div>
+                <AnimatePresence initial={false}>
+                  {project.links && expandedProject === project.name && (
+                    <motion.div
+                      id={`${project.name.toLowerCase().replaceAll(' ', '-')}-links`}
+                      className="case-link-panel"
+                      initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <div>
+                        {project.links.map((link) => <a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <ArrowUpRight size={13} /></a>)}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </motion.article>
             ))}
           </div>

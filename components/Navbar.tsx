@@ -56,7 +56,7 @@ const Navbar: React.FC = () => {
         </div>
 
         <Link href="/start-building?ref=navbar" className="ui-btn ui-btn-primary nav-cta">
-          Start with a scope
+          Let&apos;s talk
         </Link>
 
         <Dialog.Root open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
@@ -90,7 +90,7 @@ const Navbar: React.FC = () => {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="ui-btn ui-btn-primary mobile-cta"
               >
-                Start with a scope
+                Let&apos;s shape what&apos;s next
               </Link>
             </Dialog.Content>
           </Dialog.Portal>

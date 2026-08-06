@@ -12,7 +12,7 @@ export const NAV_ITEMS: NavItem[] = [
 export const HERO_CONTENT = {
   title: "Your CTO, product team, and growth partner—from day one.",
   subtitle: "Product strategy, engineering, automation, and capital readiness—in one embedded team.",
-  cta: "Start with a scope"
+  cta: "Let’s shape what’s next"
 };
 
 export const ABOUT_CONTENT = {
@@ -108,6 +108,22 @@ export const WORK_PROJECTS: WorkProject[] = [
     url: "https://mhealth.ai/"
   },
   {
+    name: "NutriExpert App",
+    sector: "B2B Quick Commerce",
+    headline: "A B2B quick-commerce app built for faster, more dependable supply.",
+    origin: "We helped bring NutriExpert’s mobile product to market, creating a practical ordering experience for businesses that need products where and when they need them.",
+    contribution: [
+      "A mobile-first ordering flow for B2B customers",
+      "Quick-commerce journeys designed around speed and repeat use",
+      "A scalable foundation for operations, inventory, and growth"
+    ],
+    status: "Live on iOS and Android",
+    links: [
+      { label: "App Store", url: "https://apps.apple.com/in/app/nutriexpert-app/id6778356737" },
+      { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.nutriexpert&pcampaignid=web_share" }
+    ]
+  },
+  {
     name: "Bizyl",
     sector: "HR Tech",
     headline: "Helping hiring teams look beyond keywords and better understand ability.",
@@ -146,7 +162,14 @@ export const WORK_PROJECTS: WorkProject[] = [
       "Mobile-first shopping and checkout experiences",
       "A reusable platform foundation for ongoing growth"
     ],
-    status: "Live across five D2C brands"
+    status: "Live across five D2C brands",
+    links: [
+      { label: "Supplemart", url: "https://supplemart.in/" },
+      { label: "Otakukulture", url: "https://otakukulture.in/" },
+      { label: "NutriExpert", url: "https://nutriexpert.in/" },
+      { label: "Lucien Bags", url: "https://lucienbags.com/" },
+      { label: "Cherish Jewels", url: "https://cherishjewels.in/" }
+    ]
   },
   {
     name: "Sarya",

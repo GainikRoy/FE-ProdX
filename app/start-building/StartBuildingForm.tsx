@@ -141,7 +141,7 @@ const StartBuildingForm: React.FC = () => {
       <div className="container start-building-layout">
         <motion.header className="start-building-header" {...rise()}>
           <p className="start-building-kicker">A working session for founders</p>
-          <h1>Start with a scope,<br /><em>not a contract.</em></h1>
+          <h1>Let&apos;s shape<br /><em>what&apos;s next.</em></h1>
           <p className="start-building-lede">Bring an idea, rough brief, or deck. We’ll help turn it into a clear MVP plan, build estimate, and stronger foundation for a funding conversation.</p>
           <div className="start-building-outcomes" aria-label="What you will leave with">
             {['A focused MVP plan', 'Technical direction', 'A funding-ready narrative'].map((item) => (
