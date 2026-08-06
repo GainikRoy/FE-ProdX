@@ -21,14 +21,7 @@ export const ABOUT_CONTENT = {
   tagline: "Your vision, brought to life together."
 };
 
-/**
- * Clinical frame, part one.
- *
- * `complaint` is what the founder actually experiences — second person,
- * specific, and true. `cause` is the mechanism underneath it. Symptoms must
- * stay experiential; the moment they become arguments, the frame collapses
- * into a quiz.
- */
+
 export const SYMPTOMS_CONTENT = {
   eyebrow: "Common challenges",
   title: "Does any of this feel familiar?",
