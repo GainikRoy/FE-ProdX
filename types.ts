@@ -54,6 +54,7 @@ export interface WorkProject {
   contribution: string[];
   status: string;
   url?: string;
+  links?: { label: string; url: string }[];
 }
 
 export interface MarketBrand {

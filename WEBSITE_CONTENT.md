@@ -26,7 +26,7 @@
 
 **Copy:** Product strategy, engineering, automation, and capital readiness—in one embedded team.
 
-**Primary CTA:** Start with a scope
+**Primary CTA:** Let’s shape what’s next
 
 **Product path:** Strategy → Design → Engineering
 
@@ -59,6 +59,12 @@ We help founders become fundable before fundraising starts: clarify the product 
 - NutriExpert — D2C Commerce — https://nutriexpert.in/
 - Lucien Bags — D2C Commerce — https://lucienbags.com/
 - Cherish Jewels — D2C Commerce — https://cherishjewels.in/
+
+### NutriExpert App
+
+**Category:** B2B Quick Commerce  
+**Summary:** A mobile-first B2B quick-commerce product for faster, more dependable supply.  
+**Availability:** [App Store](https://apps.apple.com/in/app/nutriexpert-app/id6778356737) and [Google Play](https://play.google.com/store/apps/details?id=com.nutriexpert&pcampaignid=web_share)
 
 ## Common challenges
 
