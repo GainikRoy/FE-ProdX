@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 import Navbar from '../components/Navbar';
 import ScrollToTop from '../components/ScrollToTop';
 import SmoothScroll from '../components/SmoothScroll';
+import WebsiteTracking from '../components/WebsiteTracking';
 import './globals.css';
 
 const inter = Inter({
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={inter.variable}>
       <body>
+        <WebsiteTracking />
         <SmoothScroll>
           <ScrollToTop />
           <Navbar />
