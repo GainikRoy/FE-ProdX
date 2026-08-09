@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Check } from 'lucide-react';
 import AnimatedGridPattern from '../../components/ui/AnimatedGridPattern';
+import { getTrackingAttribution } from '../../lib/trackingSession';
 import './StartBuildingForm.css';
 
 const STAGE_OPTIONS = [
@@ -100,6 +101,7 @@ const StartBuildingForm: React.FC = () => {
         pitchDeckKey = fileKey;
       }
 
+      const attribution = getTrackingAttribution();
       const res = await fetch(`${API_URL}/inbound/founder-inquiry`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -114,6 +116,8 @@ const StartBuildingForm: React.FC = () => {
           pitch_deck_key: pitchDeckKey,
           how_can_we_help: data.get('how_can_we_help') || null,
           source,
+          lead_id: attribution?.leadId ?? null,
+          tracking_session_id: attribution?.sessionId ?? null,
         }),
       });
 
