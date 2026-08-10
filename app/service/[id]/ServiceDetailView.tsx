@@ -64,7 +64,6 @@ const ServiceDetailView: React.FC<{ service: DetailedServiceContent | undefined 
           </div>
         </div>
       </section>
-
       <section className="service-content-section">
         <div className="container">
           <div className="service-deliverables-grid">
