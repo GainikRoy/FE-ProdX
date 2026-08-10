@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Check } from 'lucide-react';
 import AnimatedGridPattern from '../../components/ui/AnimatedGridPattern';
+import { getTrackingAttribution } from '../../lib/trackingSession';
 import './StartBuildingForm.css';
 
 const STAGE_OPTIONS = [
@@ -26,6 +27,25 @@ const MAX_DECK_SIZE_BYTES = 20 * 1024 * 1024;
 const API_URL = (process.env.NEXT_PUBLIC_INQUIRY_API_URL ?? '').replace(/\/+$/, '');
 
 const getFileExtension = (fileName: string) => fileName.split('.').pop()?.toLowerCase() ?? '';
+
+// HTML5 `type="email"` accepts single-label domains (e.g. "user@localhost"),
+// which the backend's email validator rejects. Require a dotted domain here too.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_MAX_LENGTH = 254; // RFC 5321 max mailbox length
+
+const NAME_MIN_LENGTH = 2;
+const NAME_MAX_LENGTH = 100;
+
+// Digits with optional leading "+" and common separators (spaces, dashes, parens).
+const PHONE_PATTERN = /^\+?[0-9\s\-()]{7,20}$/;
+const PHONE_MIN_LENGTH = 7;
+const PHONE_MAX_LENGTH = 20;
+
+const STARTUP_NAME_MAX_LENGTH = 150;
+const INDUSTRY_MAX_LENGTH = 100;
+const DESCRIPTION_MIN_LENGTH = 10;
+const DESCRIPTION_MAX_LENGTH = 2000;
+const HELP_MAX_LENGTH = 1000;
 
 const getResponseError = async (response: Response, fallback: string) => {
   try {
@@ -63,6 +83,79 @@ const StartBuildingForm: React.FC = () => {
       return;
     }
 
+    const name = String(data.get('name') ?? '').trim();
+    if (name.length < NAME_MIN_LENGTH || name.length > NAME_MAX_LENGTH) {
+      setStatus('error');
+      setErrorMsg(`Name must be between ${NAME_MIN_LENGTH} and ${NAME_MAX_LENGTH} characters.`);
+      return;
+    }
+
+    const email = String(data.get('email') ?? '').trim();
+    if (!EMAIL_PATTERN.test(email) || email.length > EMAIL_MAX_LENGTH) {
+      setStatus('error');
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+
+    const whatsapp = String(data.get('whatsapp') ?? '').trim();
+    if (whatsapp && !PHONE_PATTERN.test(whatsapp)) {
+      setStatus('error');
+      setErrorMsg('Please enter a valid WhatsApp number (digits only, 7-20 characters).');
+      return;
+    }
+
+    const startupName = String(data.get('startup_name') ?? '').trim();
+    if (startupName.length > STARTUP_NAME_MAX_LENGTH) {
+      setStatus('error');
+      setErrorMsg(`Startup name must be under ${STARTUP_NAME_MAX_LENGTH} characters.`);
+      return;
+    }
+
+    const industry = String(data.get('industry') ?? '').trim();
+    if (industry.length > INDUSTRY_MAX_LENGTH) {
+      setStatus('error');
+      setErrorMsg(`Industry must be under ${INDUSTRY_MAX_LENGTH} characters.`);
+      return;
+    }
+
+    const description = String(data.get('building_description') ?? '').trim();
+    if (description.length < DESCRIPTION_MIN_LENGTH || description.length > DESCRIPTION_MAX_LENGTH) {
+      setStatus('error');
+      setErrorMsg(`Please describe what you're building in ${DESCRIPTION_MIN_LENGTH}-${DESCRIPTION_MAX_LENGTH} characters.`);
+      return;
+    }
+
+    const help = String(data.get('how_can_we_help') ?? '').trim();
+    if (help.length > HELP_MAX_LENGTH) {
+      setStatus('error');
+      setErrorMsg(`"How can we help" must be under ${HELP_MAX_LENGTH} characters.`);
+      return;
+    }
+
+    const file = data.get('pitch_deck') as File | null;
+    // An <input type="file"> with nothing chosen still yields a File with name "".
+    const hasFile = Boolean(file && file.name);
+    if (hasFile && file) {
+      if (file.size === 0) {
+        setStatus('error');
+        setErrorMsg('The selected pitch deck file appears to be empty. Please choose a different file.');
+        return;
+      }
+      const extension = getFileExtension(file.name);
+      // Some browsers leave File.type blank for Keynote and PowerPoint files,
+      // so accept either a recognised MIME type or a recognised file extension.
+      if (!ALLOWED_DECK_TYPES.includes(file.type) && !ALLOWED_DECK_EXTENSIONS.includes(extension)) {
+        setStatus('error');
+        setErrorMsg('Pitch deck must be a PDF, PowerPoint, or Keynote file.');
+        return;
+      }
+      if (file.size > MAX_DECK_SIZE_BYTES) {
+        setStatus('error');
+        setErrorMsg('Pitch deck must be under 20MB.');
+        return;
+      }
+    }
+
     setStatus('submitting');
     setErrorMsg('');
 
@@ -72,19 +165,8 @@ const StartBuildingForm: React.FC = () => {
       }
 
       let pitchDeckKey: string | null = null;
-      const file = data.get('pitch_deck') as File | null;
 
-      if (file && file.size > 0) {
-        const extension = getFileExtension(file.name);
-        // Some browsers leave File.type blank for Keynote and PowerPoint files,
-        // so accept either a recognised MIME type or a recognised file extension.
-        if (!ALLOWED_DECK_TYPES.includes(file.type) && !ALLOWED_DECK_EXTENSIONS.includes(extension)) {
-          throw new Error('Pitch deck must be a PDF, PowerPoint, or Keynote file.');
-        }
-        if (file.size > MAX_DECK_SIZE_BYTES) {
-          throw new Error('Pitch deck must be under 20MB.');
-        }
-
+      if (hasFile && file) {
         const uploadData = new FormData();
         uploadData.set('file', file);
 
@@ -100,6 +182,7 @@ const StartBuildingForm: React.FC = () => {
         pitchDeckKey = fileKey;
       }
 
+      const attribution = getTrackingAttribution();
       const res = await fetch(`${API_URL}/inbound/founder-inquiry`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -114,6 +197,8 @@ const StartBuildingForm: React.FC = () => {
           pitch_deck_key: pitchDeckKey,
           how_can_we_help: data.get('how_can_we_help') || null,
           source,
+          lead_id: attribution?.leadId ?? null,
+          tracking_session_id: attribution?.sessionId ?? null,
         }),
       });
 
@@ -170,25 +255,25 @@ const StartBuildingForm: React.FC = () => {
               <div className="start-building-group">
                 <p>01 · About you</p>
                 <div className="start-building-row">
-                  <label className="start-building-field"><span>Name</span><input type="text" name="name" required disabled={status === 'submitting'} /></label>
-                  <label className="start-building-field"><span>Email</span><input type="email" name="email" required disabled={status === 'submitting'} /></label>
+                  <label className="start-building-field"><span>Name</span><input type="text" name="name" required minLength={NAME_MIN_LENGTH} maxLength={NAME_MAX_LENGTH} disabled={status === 'submitting'} /></label>
+                  <label className="start-building-field"><span>Email</span><input type="email" name="email" required maxLength={EMAIL_MAX_LENGTH} pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a valid email address" disabled={status === 'submitting'} /></label>
                 </div>
-                <label className="start-building-field"><span>WhatsApp number <small>Optional</small></span><input type="tel" name="whatsapp" disabled={status === 'submitting'} /></label>
+                <label className="start-building-field"><span>WhatsApp number <small>Optional</small></span><input type="tel" name="whatsapp" minLength={PHONE_MIN_LENGTH} maxLength={PHONE_MAX_LENGTH} pattern="\+?[0-9\s\-()]{7,20}" title="Enter a valid phone number" disabled={status === 'submitting'} /></label>
               </div>
 
               <div className="start-building-group">
                 <p>02 · About the business</p>
                 <div className="start-building-row">
-                  <label className="start-building-field"><span>Startup name <small>Optional</small></span><input type="text" name="startup_name" disabled={status === 'submitting'} /></label>
+                  <label className="start-building-field"><span>Startup name <small>Optional</small></span><input type="text" name="startup_name" maxLength={STARTUP_NAME_MAX_LENGTH} disabled={status === 'submitting'} /></label>
                   <label className="start-building-field"><span>Stage</span><select name="stage" defaultValue="" disabled={status === 'submitting'}><option value="" disabled>Select one</option>{STAGE_OPTIONS.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}</select></label>
                 </div>
-                <label className="start-building-field"><span>Industry <small>Optional</small></span><input type="text" name="industry" placeholder="e.g. HR tech, travel, wellness" disabled={status === 'submitting'} /></label>
+                <label className="start-building-field"><span>Industry <small>Optional</small></span><input type="text" name="industry" placeholder="e.g. HR tech, travel, wellness" maxLength={INDUSTRY_MAX_LENGTH} disabled={status === 'submitting'} /></label>
               </div>
 
               <div className="start-building-group">
                 <p>03 · The opportunity</p>
-                <label className="start-building-field"><span>What are you building?</span><textarea name="building_description" rows={4} required disabled={status === 'submitting'} /></label>
-                <label className="start-building-field"><span>How can we help? <small>Optional</small></span><textarea name="how_can_we_help" rows={3} defaultValue={serviceHint ? `Interested in: ${serviceHint}` : ''} disabled={status === 'submitting'} /></label>
+                <label className="start-building-field"><span>What are you building?</span><textarea name="building_description" rows={4} required minLength={DESCRIPTION_MIN_LENGTH} maxLength={DESCRIPTION_MAX_LENGTH} disabled={status === 'submitting'} /></label>
+                <label className="start-building-field"><span>How can we help? <small>Optional</small></span><textarea name="how_can_we_help" rows={3} maxLength={HELP_MAX_LENGTH} defaultValue={serviceHint ? `Interested in: ${serviceHint}` : ''} disabled={status === 'submitting'} /></label>
               </div>
 
               <div className="start-building-group start-building-upload">

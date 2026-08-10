@@ -2,20 +2,11 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { getOrCreateTrackingSessionId, TRACKING_COMPANY_KEY } from '../lib/trackingSession';
 
 const API_URL = (process.env.NEXT_PUBLIC_INQUIRY_API_URL ?? '').replace(/\/+$/, '');
-const COMPANY_KEY = 'prodx_attributed_company';
-const SESSION_KEY = 'prodx_tracking_session';
 
 type EventType = 'page_view' | 'section_view' | 'form_page_view';
-
-function getSessionId(): string {
-  const existing = sessionStorage.getItem(SESSION_KEY);
-  if (existing) return existing;
-  const created = crypto.randomUUID();
-  sessionStorage.setItem(SESSION_KEY, created);
-  return created;
-}
 
 function sendEvent(companyId: string, sessionId: string, eventType: EventType, path: string, sectionId?: string) {
   if (!API_URL) return;
@@ -41,11 +32,11 @@ export default function WebsiteTracking() {
 
   useEffect(() => {
     const queryCompanyId = new URLSearchParams(window.location.search).get('cid')?.trim();
-    if (queryCompanyId) sessionStorage.setItem(COMPANY_KEY, queryCompanyId);
-    const companyId = queryCompanyId || sessionStorage.getItem(COMPANY_KEY);
+    if (queryCompanyId) sessionStorage.setItem(TRACKING_COMPANY_KEY, queryCompanyId);
+    const companyId = queryCompanyId || sessionStorage.getItem(TRACKING_COMPANY_KEY);
     if (!companyId) return;
 
-    const sessionId = getSessionId();
+    const sessionId = getOrCreateTrackingSessionId();
     const path = `${window.location.pathname}${window.location.search}`;
     sendEvent(companyId, sessionId, 'page_view', path);
     if (pathname === '/start-building') sendEvent(companyId, sessionId, 'form_page_view', path, 'start-building');
