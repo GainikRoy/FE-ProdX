@@ -28,7 +28,7 @@ const Contact: React.FC = () => {
           <p className="contact-reassurance">Bring an idea, a rough brief, or a deck. We’ll help you find a clear place to begin.</p>
 
           <div className="footer-bottom">
-            <p>&copy; {new Date().getFullYear()} ProdXStudio. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} Ciruss Technologies. All rights reserved.</p>
             <p className="footer-note">Strategy · Design · Engineering</p>
           </div>
         </div>

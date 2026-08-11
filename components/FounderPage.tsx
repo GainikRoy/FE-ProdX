@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, MoveRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Mail, MapPin, MoveRight, Phone } from 'lucide-react';
 import { ENGAGEMENT_MODELS, MARKET_BRANDS, WORK_PROJECTS } from '../constants';
 import AnimatedGridPattern from './ui/AnimatedGridPattern';
 import Marquee from './ui/Marquee';
@@ -260,7 +260,15 @@ const FounderPage: React.FC = () => {
           <Link href="/start-building?ref=final_cta" className="founder-primary-cta founder-primary-cta-light">
             Tell us what you’re building <ArrowRight size={18} />
           </Link>
-          <a className="founder-email" href="mailto:hello@prodxstudio.com">hello@prodxstudio.com</a>
+          <div className="founder-footer">
+            <address className="founder-footer-contact">
+              <span className="founder-contact-label">Get in touch</span>
+              <a href="mailto:hello@prodxstudio.com"><Mail size={14} />hello@prodxstudio.com</a>
+              <div className="founder-phone-row"><Phone size={14} /><a href="tel:+917217645873">+91 72176 45873</a><span aria-hidden="true">·</span><a href="tel:+919897132897">+91 98971 32897</a></div>
+              <a className="founder-address" href="https://www.google.com/maps/search/?api=1&query=CorporatEdge%20Cyber%20Hub%2C%20Level%201%2C%20Building%2010A%2C%20DLF%20Cyber%20City%2C%20Gurugram%2C%20Haryana%20122002%2C%20India" target="_blank" rel="noopener noreferrer"><MapPin size={14} /><span>CorporatEdge Cyber Hub, Level 1, Building 10A,<br />DLF Cyber City, Gurugram, Haryana 122002, India</span></a>
+            </address>
+            <p>&copy; {new Date().getFullYear()} Ciruss Technologies. All rights reserved.</p>
+          </div>
         </motion.div>
       </section>
     </main>
