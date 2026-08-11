@@ -110,6 +110,7 @@ img {
 
 /* Utilities */
 .container {
+  width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 2rem;
@@ -143,5 +144,20 @@ img {
 @media (max-width: 640px) {
   .container {
     padding: 0 1.25rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 10vw, 2.75rem);
+    letter-spacing: -1px;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding-inline: 1rem;
   }
 }

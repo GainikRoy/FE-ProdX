@@ -8,7 +8,14 @@ const Marquee: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="ui-marquee">
     <div className="ui-marquee-track">
       {Array.from({ length: COPIES }, (_, index) => (
-        <div className="ui-marquee-group" aria-hidden={index === 0 ? undefined : 'true'} key={index}>{children}</div>
+        <div
+          className="ui-marquee-group"
+          aria-hidden={index === 0 ? undefined : true}
+          inert={index === 0 ? undefined : true}
+          key={index}
+        >
+          {children}
+        </div>
       ))}
     </div>
   </div>

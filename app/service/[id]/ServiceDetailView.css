@@ -131,3 +131,13 @@
     gap: 1.5rem;
   }
 }
+
+@media (max-width: 500px) {
+  .service-hero { padding: 8rem 0 3.5rem; }
+  .service-hero-title { font-size: clamp(2.35rem, 12vw, 3.25rem); letter-spacing: -1.5px; }
+  .service-hero-sub, .service-intro-text { font-size: 1rem; }
+  .service-content-section { padding: 3.75rem 0; }
+  .cta-section { padding: 4.5rem 0; }
+  .deliverable-item { align-items: flex-start; padding: .9rem 1rem; overflow-wrap: anywhere; }
+  .deliverable-item svg { flex: 0 0 auto; margin-top: .15rem; }
+}

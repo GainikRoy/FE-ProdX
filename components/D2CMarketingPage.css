@@ -1,6 +1,6 @@
 .d2c-page { background: var(--color-bg); }
 .d2c-page h1, .d2c-page h2, .d2c-page h3, .d2c-page p { margin: 0; }
-.d2c-kicker { color: var(--color-ink-muted); font-size: .69rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.d2c-kicker { color: rgba(43,43,43,.72); font-size: .69rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
 .d2c-section-intro { max-width: 750px; }
 .d2c-section-intro h2, .d2c-process-sticky h2, .d2c-channels-layout h2, .d2c-cta-section h2 { margin-top: .8rem; color: var(--color-ink); font-size: clamp(2.5rem, 5vw, 4.8rem); font-weight: 700; letter-spacing: -.065em; line-height: .98; }
 .d2c-section-intro > p:last-child, .d2c-process-sticky > p:last-child { max-width: 58ch; margin-top: 1.1rem; color: var(--color-text-muted); font-size: 1.05rem; line-height: 1.55; }
@@ -119,8 +119,8 @@
 .d2c-phone-row > span { color: rgba(245,242,236,.25); }
 .d2c-footer > p { text-align: right; }
 
-@media (max-width: 800px) {
-  .d2c-hero { min-height: 760px; padding-top: 8rem; }
+@media (max-width: 840px) {
+  .d2c-hero { min-height: min(760px, 100svh); padding-top: 8rem; }
   .d2c-hero h1 { font-size: clamp(3rem, 12vw, 5rem); }
   .d2c-hero-foot, .d2c-process-layout, .d2c-outcomes-layout, .d2c-channels-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
   .d2c-pattern-section, .d2c-proof-section, .d2c-outcomes-section, .d2c-engagement-section, .d2c-channels-section, .d2c-roles-section, .d2c-process-section, .d2c-cta-section { padding-top: 5.25rem; padding-bottom: 5.25rem; }
@@ -141,7 +141,8 @@
 }
 
 @media (max-width: 500px) {
-  .d2c-hero { min-height: 700px; }
+  .d2c-hero { min-height: auto; padding: 7.5rem 0 3.5rem; }
+  .d2c-hero h1 { font-size: clamp(2.7rem, 12.5vw, 3.6rem); letter-spacing: -.075em; }
   .d2c-primary-cta { width: 100%; }
   .d2c-chart-card { margin-inline: -.4rem; padding: 1.25rem; border-radius: 20px; }
   .d2c-chart-head { align-items: flex-end; }
@@ -151,6 +152,20 @@
   .d2c-outcome-row { grid-template-columns: 1fr auto; }
   .d2c-outcome-row strong { grid-column: 1 / -1; }
   .d2c-channels-layout ul { grid-template-columns: 1fr; }
+  .d2c-pattern-section, .d2c-proof-section, .d2c-outcomes-section, .d2c-engagement-section, .d2c-channels-section, .d2c-roles-section, .d2c-process-section, .d2c-cta-section { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+  .d2c-section-intro h2, .d2c-process-sticky h2, .d2c-channels-layout h2, .d2c-cta-section h2 { font-size: clamp(2.15rem, 11vw, 3rem); }
+  .d2c-role-list, .d2c-proof-grid { margin-top: 3rem; }
+  .d2c-engagement-grid { margin-top: 2.75rem; }
+  .d2c-proof-card, .d2c-engagement-card { padding: 1.4rem; }
+  .d2c-process-list li { grid-template-columns: 2.25rem minmax(0, 1fr); gap: .75rem; }
+  .d2c-footer { margin-top: 4rem; }
+  .d2c-footer-contact a, .d2c-address { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 360px) {
+  .d2c-chart-card { margin-inline: 0; padding: 1rem; }
+  .d2c-chart-wrap { padding-left: 2rem; }
+  .d2c-pattern-stats div { padding: 1rem .75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
