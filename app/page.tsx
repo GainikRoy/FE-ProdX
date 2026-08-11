@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
-import EcosystemPage from '../components/EcosystemPage';
+import FounderPage from '../components/FounderPage';
+
+// Ecosystem overview is intentionally parked for now.
+// import EcosystemPage from '../components/EcosystemPage';
 
 export const metadata: Metadata = {
-  title: 'The ProdX Ecosystem — Build, Grow, Operate',
-  description: 'Product incubation, connected marketing, and D2C operational infrastructure across one company-building ecosystem.',
+  title: 'Product Incubator — ProdX Studio',
+  description: 'Product strategy, engineering, automation, and capital readiness—in one embedded team from day one.',
 };
 
 export default function HomePage() {
-  return <EcosystemPage />;
+  return <FounderPage />;
 }

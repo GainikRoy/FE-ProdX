@@ -16,23 +16,14 @@ const Navbar: React.FC = () => {
   const [isEcosystemOpen, setIsEcosystemOpen] = useState(false);
   const ecosystemRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const isEcosystemPage = pathname === '/';
-  const isProductPage = pathname === '/product-incubator';
+  const isProductPage = pathname === '/' || pathname === '/product-incubator';
   const isMarketingPage = pathname === '/marketing';
   const isStartBuildingPage = pathname === '/start-building';
   const productNavItems = NAV_ITEMS.map((item) => ({
     ...item,
     href: item.href === '/' ? '/product-incubator' : item.href.replace('/#', '/product-incubator#'),
   }));
-  const navItems = isEcosystemPage
-    ? [
-        { label: 'The System', href: '/#system', isExternal: true },
-        { label: 'What We Do', href: '/#pillars', isExternal: true },
-        { label: 'Journey', href: '/#journey', isExternal: true },
-        { label: 'Find Your Fit', href: '/#find-your-fit', isExternal: true },
-        { label: 'Contact', href: '/#contact', isExternal: true },
-      ]
-    : isMarketingPage
+  const navItems = isMarketingPage
     ? [
         { label: 'Growth Pattern', href: '/marketing#growth-pattern', isExternal: true },
         { label: 'What We Do', href: '/marketing#what-we-do', isExternal: true },
@@ -42,7 +33,7 @@ const Navbar: React.FC = () => {
       ]
     : productNavItems;
   const pageNavItems = navItems.filter((item) => item.label !== 'Home');
-  const logoHref = isMarketingPage ? '/marketing' : isProductPage ? '/product-incubator' : '/';
+  const logoHref = isMarketingPage ? '/marketing' : '/';
 
   useEffect(() => {
     setIsEcosystemOpen(false);
@@ -128,8 +119,6 @@ const Navbar: React.FC = () => {
 
         {isMarketingPage ? (
           <Link href="/start-building?ref=marketing_navbar" className="ui-btn ui-btn-primary nav-cta">Let&apos;s grow</Link>
-        ) : isEcosystemPage ? (
-          <Link href="/start-building?ref=ecosystem_navbar" className="ui-btn ui-btn-primary nav-cta">Let&apos;s talk</Link>
         ) : (
           <Link href="/start-building?ref=navbar" className="ui-btn ui-btn-primary nav-cta">Let&apos;s talk</Link>
         )}
@@ -151,9 +140,6 @@ const Navbar: React.FC = () => {
               </Dialog.Close>
               <div className="mobile-ecosystem">
                 <p className="mobile-menu-label">ProdX ecosystem</p>
-                <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className={`mobile-ecosystem-link mobile-ecosystem-overview ${isEcosystemPage ? 'is-current' : ''}`}>
-                  <span><small>Overview</small><strong>The ProdX Ecosystem</strong><em>Build · Grow · Operate</em></span><ArrowRight size={18} />
-                </Link>
                 <Link href="/product-incubator" onClick={() => setIsMobileMenuOpen(false)} className={`mobile-ecosystem-link ${isProductPage ? 'is-current' : ''}`}>
                   <span><small>Product</small><strong>Product Incubator</strong><em>Build and launch products</em></span><ArrowRight size={18} />
                 </Link>
@@ -180,8 +166,6 @@ const Navbar: React.FC = () => {
               </div>
               {isMarketingPage ? (
                 <Link href="/start-building?ref=marketing_navbar_mobile" onClick={() => setIsMobileMenuOpen(false)} className="ui-btn ui-btn-primary mobile-cta">Let&apos;s grow your brand</Link>
-              ) : isEcosystemPage ? (
-                <Link href="/start-building?ref=ecosystem_navbar_mobile" onClick={() => setIsMobileMenuOpen(false)} className="ui-btn ui-btn-primary mobile-cta">Find your starting point</Link>
               ) : (
                 <Link href="/start-building?ref=navbar-mobile" onClick={() => setIsMobileMenuOpen(false)} className="ui-btn ui-btn-primary mobile-cta">Let&apos;s shape what&apos;s next</Link>
               )}
@@ -196,11 +180,6 @@ const Navbar: React.FC = () => {
           <button type="button" onClick={() => setIsEcosystemOpen(false)} aria-label="Close ecosystem menu"><X size={18} /></button>
         </div>
         <div className="ecosystem-grid">
-          <Link href="/" className={`ecosystem-overview-card ${isEcosystemPage ? 'is-current' : ''}`}>
-            <div><span>Ecosystem overview</span><h2>From idea to venture.</h2></div>
-            <p>See how Product Incubator, Marketing, and Ciruss OS connect across one company-building journey.</p>
-            <strong>Explore the ecosystem <ArrowRight size={16} /></strong>
-          </Link>
           <Link href="/product-incubator" className={`ecosystem-card ecosystem-card-product ${isProductPage ? 'is-current' : ''}`}>
             <div className="ecosystem-card-top"><span>Product</span>{isProductPage && <em>You are here</em>}</div>
             <h2>Product Incubator</h2>
