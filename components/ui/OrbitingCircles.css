@@ -1,0 +1,7 @@
+.orbiting-circles { position: absolute; inset: 0; pointer-events: none; }
+.orbiting-circles-path { position: absolute; left: 50%; top: 50%; border: 1px solid rgba(43,43,43,.12); border-radius: 50%; transform: translate(-50%, -50%); }
+.orbiting-circle-item { position: absolute; z-index: 2; left: 50%; top: 50%; animation: orbit-circle var(--orbit-duration) linear infinite; }
+.orbiting-circle-item.is-reverse { animation-name: orbit-circle-reverse; }
+@keyframes orbit-circle { from { transform: rotate(var(--orbit-angle)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--orbit-angle))); } to { transform: rotate(calc(var(--orbit-angle) + 360deg)) translateX(var(--orbit-radius)) rotate(calc(-1 * (var(--orbit-angle) + 360deg))); } }
+@keyframes orbit-circle-reverse { from { transform: rotate(var(--orbit-angle)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--orbit-angle))); } to { transform: rotate(calc(var(--orbit-angle) - 360deg)) translateX(var(--orbit-radius)) rotate(calc(-1 * (var(--orbit-angle) - 360deg))); } }
+@media (prefers-reduced-motion: reduce) { .orbiting-circle-item { animation-play-state: paused; } }

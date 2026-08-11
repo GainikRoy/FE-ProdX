@@ -1,0 +1,9 @@
+.animated-beam { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.animated-beam-track { fill: none; stroke: rgba(43,43,43,.13); stroke-width: 1.5; }
+.animated-beam-pulse { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 42 260; animation: animated-beam-travel linear infinite; filter: drop-shadow(0 0 5px rgba(43,43,43,.2)); }
+.animated-beam-flow { display: block; }
+.animated-beam-flow-mobile { display: none; }
+.animated-beam-pulse-delayed { animation-delay: -.8s; }
+@keyframes animated-beam-travel { from { stroke-dashoffset: 302; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .animated-beam-pulse { animation: none; stroke-dasharray: none; opacity: .55; } }
+@media (max-width: 640px) { .animated-beam-flow-desktop { display: none; } .animated-beam-flow-mobile { display: block; } }

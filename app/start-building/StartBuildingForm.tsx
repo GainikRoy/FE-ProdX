@@ -60,6 +60,7 @@ const StartBuildingForm: React.FC = () => {
   const searchParams = useSearchParams();
   const source = searchParams.get('ref') ?? 'start_building_page';
   const serviceHint = searchParams.get('service');
+  const isMarketingInquiry = source.startsWith('marketing');
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
@@ -121,7 +122,7 @@ const StartBuildingForm: React.FC = () => {
     const description = String(data.get('building_description') ?? '').trim();
     if (description.length < DESCRIPTION_MIN_LENGTH || description.length > DESCRIPTION_MAX_LENGTH) {
       setStatus('error');
-      setErrorMsg(`Please describe what you're building in ${DESCRIPTION_MIN_LENGTH}-${DESCRIPTION_MAX_LENGTH} characters.`);
+      setErrorMsg(`Please describe ${isMarketingInquiry ? 'what you want to grow' : "what you're building"} in ${DESCRIPTION_MIN_LENGTH}-${DESCRIPTION_MAX_LENGTH} characters.`);
       return;
     }
 
@@ -225,11 +226,11 @@ const StartBuildingForm: React.FC = () => {
       <AnimatedGridPattern className="start-building-grid" />
       <div className="container start-building-layout">
         <motion.header className="start-building-header" {...rise()}>
-          <p className="start-building-kicker">A working session for founders</p>
-          <h1>Let&apos;s shape<br /><em>what&apos;s next.</em></h1>
-          <p className="start-building-lede">Bring an idea, rough brief, or deck. We’ll help turn it into a clear MVP plan, build estimate, and stronger foundation for a funding conversation.</p>
+          <p className="start-building-kicker">{isMarketingInquiry ? 'A growth session for ambitious brands' : 'A working session for founders'}</p>
+          <h1>{isMarketingInquiry ? <>Let&apos;s grow<br /><em>what&apos;s next.</em></> : <>Let&apos;s shape<br /><em>what&apos;s next.</em></>}</h1>
+          <p className="start-building-lede">{isMarketingInquiry ? 'Bring your brand, current marketing, and growth challenge. We’ll identify the clearest opportunities across strategy, creative, acquisition, conversion, and retention.' : 'Bring an idea, rough brief, or deck. We’ll help turn it into a clear MVP plan, build estimate, and stronger foundation for a funding conversation.'}</p>
           <div className="start-building-outcomes" aria-label="What you will leave with">
-            {['A focused MVP plan', 'Technical direction', 'A funding-ready narrative'].map((item) => (
+            {(isMarketingInquiry ? ['A focused growth diagnosis', 'Clear channel priorities', 'A practical next-step plan'] : ['A focused MVP plan', 'Technical direction', 'A funding-ready narrative']).map((item) => (
               <span key={item}><Check size={16} /> {item}</span>
             ))}
           </div>
@@ -264,27 +265,27 @@ const StartBuildingForm: React.FC = () => {
               <div className="start-building-group">
                 <p>02 · About the business</p>
                 <div className="start-building-row">
-                  <label className="start-building-field"><span>Startup name <small>Optional</small></span><input type="text" name="startup_name" maxLength={STARTUP_NAME_MAX_LENGTH} disabled={status === 'submitting'} /></label>
+                  <label className="start-building-field"><span>{isMarketingInquiry ? 'Brand or business name' : 'Startup name'} <small>Optional</small></span><input type="text" name="startup_name" maxLength={STARTUP_NAME_MAX_LENGTH} disabled={status === 'submitting'} /></label>
                   <label className="start-building-field"><span>Stage</span><select name="stage" defaultValue="" disabled={status === 'submitting'}><option value="" disabled>Select one</option>{STAGE_OPTIONS.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}</select></label>
                 </div>
                 <label className="start-building-field"><span>Industry <small>Optional</small></span><input type="text" name="industry" placeholder="e.g. HR tech, travel, wellness" maxLength={INDUSTRY_MAX_LENGTH} disabled={status === 'submitting'} /></label>
               </div>
 
               <div className="start-building-group">
-                <p>03 · The opportunity</p>
-                <label className="start-building-field"><span>What are you building?</span><textarea name="building_description" rows={4} required minLength={DESCRIPTION_MIN_LENGTH} maxLength={DESCRIPTION_MAX_LENGTH} disabled={status === 'submitting'} /></label>
+                <p>03 · {isMarketingInquiry ? 'The growth opportunity' : 'The opportunity'}</p>
+                <label className="start-building-field"><span>{isMarketingInquiry ? 'What are you looking to grow?' : 'What are you building?'}</span><textarea name="building_description" rows={4} required minLength={DESCRIPTION_MIN_LENGTH} maxLength={DESCRIPTION_MAX_LENGTH} disabled={status === 'submitting'} /></label>
                 <label className="start-building-field"><span>How can we help? <small>Optional</small></span><textarea name="how_can_we_help" rows={3} maxLength={HELP_MAX_LENGTH} defaultValue={serviceHint ? `Interested in: ${serviceHint}` : ''} disabled={status === 'submitting'} /></label>
               </div>
 
               <div className="start-building-group start-building-upload">
                 <p>04 · Supporting material</p>
-                <label className="start-building-field"><span>Pitch deck <small>Optional</small></span><input type="file" name="pitch_deck" accept=".pdf,.ppt,.pptx,.key" disabled={status === 'submitting'} /><span className="start-building-hint">PDF, PowerPoint, or Keynote · up to 20MB</span></label>
+                <label className="start-building-field"><span>{isMarketingInquiry ? 'Brand deck or brief' : 'Pitch deck'} <small>Optional</small></span><input type="file" name="pitch_deck" accept=".pdf,.ppt,.pptx,.key" disabled={status === 'submitting'} /><span className="start-building-hint">PDF, PowerPoint, or Keynote · up to 20MB</span></label>
               </div>
 
               {status === 'error' && <p className="start-building-error" role="alert">{errorMsg}</p>}
 
               <button type="submit" className="start-building-submit" disabled={status === 'submitting'}>
-                {status === 'submitting' ? 'Sending…' : <>Send your scope request <ArrowRight size={18} /></>}
+                {status === 'submitting' ? 'Sending…' : <>{isMarketingInquiry ? 'Send your growth enquiry' : 'Send your scope request'} <ArrowRight size={18} /></>}
               </button>
             </form>
           )}

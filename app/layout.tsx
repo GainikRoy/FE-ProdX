@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar';
 import ScrollToTop from '../components/ScrollToTop';
 import SmoothScroll from '../components/SmoothScroll';
 import WebsiteTracking from '../components/WebsiteTracking';
+import WhatsAppContact from '../components/WhatsAppContact';
 import './globals.css';
 
 const inter = Inter({
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ScrollToTop />
           <Navbar />
           {children}
+          <WhatsAppContact />
         </SmoothScroll>
       </body>
     </html>

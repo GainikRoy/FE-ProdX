@@ -122,7 +122,19 @@
 .founder-cta-inner > p { max-width: 505px; margin-top: 1.5rem; color: rgba(245,242,236,.65); font-size: 1.05rem; line-height: 1.5; }
 .founder-primary-cta-light { margin-top: 2rem; background: var(--color-text-on-ink); color: var(--color-ink); }
 .founder-primary-cta-light:hover { background: #fff; }
-.founder-email { width: 100%; margin-top: 6rem; padding-top: 1.2rem; border-top: 1px solid rgba(245,242,236,.2); color: rgba(245,242,236,.5); font-size: .8rem; }
+.founder-footer { width: 100%; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 2rem; margin-top: 6rem; padding-top: 1.2rem; border-top: 1px solid rgba(245,242,236,.2); color: rgba(245,242,236,.5); font-size: .8rem; }
+.founder-footer p { color: inherit; }
+.founder-footer > p { text-align: right; }
+.founder-footer-contact { display: grid; gap: .5rem; font-style: normal; }
+.founder-contact-label { color: rgba(245,242,236,.38); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.founder-footer-contact > a, .founder-phone-row { display: flex; align-items: center; gap: .45rem; }
+.founder-footer-contact svg { flex: 0 0 auto; color: rgba(245,242,236,.4); }
+.founder-footer-contact a { width: fit-content; color: rgba(245,242,236,.7); transition: color .2s ease; }
+.founder-footer-contact a:hover { color: var(--color-text-on-ink); }
+.founder-footer-contact .founder-address { align-items: flex-start; max-width: 32rem; line-height: 1.5; }
+.founder-address svg { margin-top: .15rem; }
+.founder-phone-row { flex-wrap: wrap; gap: .35rem .5rem; }
+.founder-phone-row > span { color: rgba(245,242,236,.25); }
 
 @media (max-width: 800px) {
   .founder-hero { min-height: 760px; padding-top: 8rem; }
@@ -141,6 +153,10 @@
   .engagement-option { min-height: 0; border-right: 0; border-bottom: 1px solid var(--color-border); }
   .engagement-option:last-child { border-bottom: 0; }
   .engagement-option h3 { margin-top: 2rem; }
+  .founder-footer { grid-template-columns: 1fr; gap: .8rem; }
+  .founder-phone-row > span { display: none; }
+  .founder-phone-row a { flex-basis: calc(100% - 1.5rem); }
+  .founder-footer > p { text-align: left; }
 }
 
 @media (max-width: 500px) {
