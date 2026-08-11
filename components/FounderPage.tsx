@@ -77,18 +77,14 @@ const FounderPage: React.FC = () => {
       </section>
 
       <section className="brand-band" aria-label="Built with founders, now in the market">
-        <div className="container brand-band-inner">
-          <p>Built with founders, now in the market</p>
-        </div>
         <Marquee>
           <div className="brand-list brand-marquee-list">
             {MARKET_BRANDS.map((brand) => (
-              <a key={brand.name} className="brand-lockup" href={brand.url} target="_blank" rel="noopener noreferrer">
+              <a key={brand.name} className="brand-lockup" href={brand.url} target="_blank" rel="noopener noreferrer" aria-label={brand.name} title={brand.name}>
                 <span className="brand-mark" aria-hidden="true">
                   <span>{brand.mark}</span>
                   <img src={brand.logo} alt="" width="44" height="44" />
                 </span>
-                <span>{brand.name}</span>
               </a>
             ))}
           </div>

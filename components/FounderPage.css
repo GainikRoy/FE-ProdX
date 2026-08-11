@@ -15,17 +15,14 @@
 .founder-primary-cta:hover { transform: translateY(-3px); background: #000; }
 @keyframes founder-cta-shine { 0%, 58% { transform: translateX(-125%); } 82%, 100% { transform: translateX(125%); } }
 
-.brand-band { border-block: 1px solid var(--color-border); background: var(--color-surface); }
-.brand-band-inner { padding-top: 1rem; padding-bottom: 1.15rem; }
-.brand-band-inner > p { margin-bottom: .85rem; color: var(--color-ink-muted); font-size: .67rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.brand-band .ui-marquee { padding-bottom: 1rem; }
-.brand-band .ui-marquee-track { animation-duration: 36s; }
-.brand-band .ui-marquee:hover .ui-marquee-track { animation-play-state: paused; }
+.brand-band { overflow: hidden; border-block: 1px solid var(--color-border); background: var(--color-surface); }
+.brand-band .ui-marquee { padding: 1.15rem 0; }
+.brand-band .ui-marquee-track { animation-duration: 42s; }
 .brand-list { display: flex; gap: .65rem 1.2rem; align-items: center; flex-wrap: wrap; }
-.brand-marquee-list { flex-wrap: nowrap; gap: 1.8rem; padding-right: 1.8rem; }
-.brand-lockup { display: inline-flex; gap: .45rem; align-items: center; color: var(--color-ink-soft); font-size: .88rem; font-weight: 700; transition: color .2s ease; }
-.brand-lockup:hover { color: var(--color-ink); }
-.brand-mark { position: relative; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; overflow: hidden; border: 1px solid var(--color-border); border-radius: .35rem; background: var(--color-bg); color: var(--color-ink); font-size: .75rem; }
+.brand-marquee-list { flex-wrap: nowrap; gap: 2.8rem; padding-right: 2.8rem; }
+.brand-lockup { display: inline-flex; align-items: center; border-radius: .7rem; transition: transform .2s ease; }
+.brand-lockup:hover { transform: translateY(-2px); }
+.brand-mark { position: relative; display: grid; place-items: center; width: 3rem; height: 3rem; overflow: hidden; border: 1px solid var(--color-border); border-radius: .7rem; background: var(--color-bg); color: var(--color-ink); font-size: .75rem; box-shadow: 0 10px 28px -22px rgba(43,43,43,.6); }
 .brand-mark img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 2px; object-fit: contain; background: var(--color-surface); }
 
 .roles-section, .operating-section, .founder-cta-section { background: var(--color-ink); color: var(--color-text-on-ink); }

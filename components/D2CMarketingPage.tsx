@@ -15,7 +15,7 @@ const BRANDS = [
   { name: 'Lucien Bags', category: 'Fashion accessories', logo: '/brands/lucien-bags.avif', mark: 'L', url: 'https://lucienbags.com/' },
   { name: 'Cherish Jewels', category: 'Jewellery', logo: '/brands/cherish-jewels.webp', mark: 'C', url: 'https://cherishjewels.in/' },
   { name: 'The Brik', category: 'Luxury rental', logo: '/brands/the-brik.png', mark: 'B', url: 'https://www.thebrik.in/', summary: 'Positioning, campaign journeys, and digital acquisition designed for a high-consideration luxury audience.' },
-  { name: 'WayAway', category: 'Trip planning', logo: '/brands/wayaway.webp', mark: 'W', url: 'https://wayaway.in/', summary: 'Content, demand generation, and conversion journeys that turn travel intent into trip enquiries.' },
+  { name: 'WayAway', category: 'Trip planning', logo: '/brands/wayaway.webp', mark: 'W', url: 'https://linktr.ee/wayaway.in', summary: 'Content, demand generation, and conversion journeys that turn travel intent into trip enquiries.' },
 ];
 
 const ROLES = [
@@ -87,10 +87,9 @@ const D2CMarketingPage: React.FC = () => {
       </section>
 
       <section className="d2c-brand-band" aria-label="Brands we market and grow">
-        <div className="container d2c-brand-label"><p>The pattern, repeated across brands</p></div>
         <Marquee>
           <div className="d2c-brand-list">
-            {BRANDS.map((brand) => <a className="d2c-brand-lockup" key={brand.name} href={brand.url} target="_blank" rel="noopener noreferrer"><span><b>{brand.mark}</b><img src={brand.logo} alt="" onError={(event) => { event.currentTarget.style.display = 'none'; }} /></span>{brand.name}</a>)}
+            {BRANDS.map((brand) => <a className="d2c-brand-lockup" key={brand.name} href={brand.url} target="_blank" rel="noopener noreferrer" aria-label={brand.name} title={brand.name}><span aria-hidden="true"><b>{brand.mark}</b><img src={brand.logo} alt="" onError={(event) => { event.currentTarget.style.display = 'none'; }} /></span></a>)}
           </div>
         </Marquee>
       </section>

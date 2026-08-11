@@ -19,12 +19,12 @@
 @keyframes d2c-cta-shine { 0%, 58% { transform: translateX(-125%); } 82%, 100% { transform: translateX(125%); } }
 
 .d2c-brand-band { overflow: hidden; border-block: 1px solid var(--color-border); background: var(--color-surface); }
-.d2c-brand-label { padding-top: 1rem; }
-.d2c-brand-label p { color: var(--color-ink-muted); font-size: .67rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.d2c-brand-band .ui-marquee { padding: .9rem 0 1.1rem; }
-.d2c-brand-list { display: flex; align-items: center; gap: 2.4rem; padding-right: 2.4rem; }
-.d2c-brand-lockup { display: inline-flex; align-items: center; gap: .55rem; white-space: nowrap; color: var(--color-ink-soft); font-size: .9rem; font-weight: 700; }
-.d2c-brand-lockup > span, .d2c-proof-logo { position: relative; display: grid; place-items: center; overflow: hidden; width: 1.9rem; height: 1.9rem; border: 1px solid var(--color-border); border-radius: .42rem; background: var(--color-bg); }
+.d2c-brand-band .ui-marquee { padding: 1.15rem 0; }
+.d2c-brand-list { display: flex; align-items: center; gap: 2.8rem; padding-right: 2.8rem; }
+.d2c-brand-lockup { display: inline-flex; align-items: center; border-radius: .7rem; transition: transform .2s ease; }
+.d2c-brand-lockup:hover { transform: translateY(-2px); }
+.d2c-brand-lockup > span { position: relative; display: grid; place-items: center; overflow: hidden; width: 3rem; height: 3rem; border: 1px solid var(--color-border); border-radius: .7rem; background: var(--color-bg); box-shadow: 0 10px 28px -22px rgba(43,43,43,.6); }
+.d2c-proof-logo { position: relative; display: grid; place-items: center; overflow: hidden; width: 1.9rem; height: 1.9rem; border: 1px solid var(--color-border); border-radius: .42rem; background: var(--color-bg); }
 .d2c-brand-lockup img, .d2c-proof-logo img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 2px; object-fit: contain; background: var(--color-surface); }
 
 .d2c-pattern-section, .d2c-proof-section, .d2c-outcomes-section, .d2c-engagement-section, .d2c-channels-section { padding: 8rem 0; }

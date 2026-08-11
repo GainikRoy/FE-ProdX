@@ -7,14 +7,14 @@
 .ui-marquee-track {
   display: flex;
   width: max-content;
-  animation: ui-marquee-scroll 28s linear infinite;
+  will-change: transform;
+  animation: ui-marquee-scroll 34s linear infinite;
 }
 
 .ui-marquee-group {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 4rem;
-  padding-right: 4rem;
 }
 
 @keyframes ui-marquee-scroll {
@@ -22,7 +22,7 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateX(-16.666667%);
   }
 }
 
@@ -30,7 +30,7 @@
   .ui-marquee-track {
     animation: none;
   }
-  .ui-marquee-group:last-child {
+  .ui-marquee-group:not(:first-child) {
     display: none;
   }
 }
