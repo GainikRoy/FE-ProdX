@@ -5,6 +5,7 @@ import ScrollToTop from '../components/ScrollToTop';
 import SmoothScroll from '../components/SmoothScroll';
 import WebsiteTracking from '../components/WebsiteTracking';
 import WhatsAppContact from '../components/WhatsAppContact';
+import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from '../lib/seo';
 import './globals.css';
 
 const inter = Inter({
@@ -14,9 +15,22 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'ProdXStudio — Your CTO, Product Team, and Growth Partner',
-  description:
-    'Product strategy, engineering, automation, and investor readiness—in one embedded team from day one.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Startup Product Development & Fractional CTO | ProdX Studio',
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  category: 'technology',
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

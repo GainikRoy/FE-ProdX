@@ -67,8 +67,10 @@ const CORE_CAPABILITIES = [
     number: '01',
     icon: Compass,
     title: 'CTO leadership',
-    text: 'Senior technical judgement and ownership across architecture, infrastructure, feasibility, scalability, and the decisions that shape the roadmap.',
+    text: 'Embedded, fractional CTO leadership across architecture, infrastructure, feasibility, scalability, and the decisions that shape the roadmap.',
     items: ['Technical strategy', 'Architecture', 'Infrastructure', 'Engineering decisions'],
+    href: '/service/strategy',
+    cta: 'Explore fractional CTO services',
   },
   {
     number: '02',
@@ -76,6 +78,8 @@ const CORE_CAPABILITIES = [
     title: 'Product',
     text: 'Product thinking that defines what should be built, for whom, and in what order—before expensive engineering decisions are made.',
     items: ['Discovery', 'User journeys', 'UX & prototyping', 'MVP definition'],
+    href: '/service/design',
+    cta: 'Explore product design',
   },
   {
     number: '03',
@@ -83,6 +87,8 @@ const CORE_CAPABILITIES = [
     title: 'Engineering',
     text: 'Senior execution across the product stack, from first release to the infrastructure and systems required for an operating company.',
     items: ['Web & mobile', 'Backend & APIs', 'Cloud & DevOps', 'AI & data'],
+    href: '/service/development',
+    cta: 'Explore product engineering',
   },
 ];
 
@@ -111,6 +117,7 @@ const LEVERAGE = [
     icon: ShieldCheck,
     title: 'Fundraising readiness',
     text: 'Prepare the architecture, roadmap, engineering strategy, product metrics, and technical diligence story investors may examine.',
+    href: '/service/funding',
   },
   {
     icon: Handshake,
@@ -160,7 +167,7 @@ const FounderPage: React.FC = () => (
           <BlurFade delay={0.28}><em>before you build one.</em></BlurFade>
         </h1>
         <BlurFade delay={0.38} className="founder-hero-copy">
-          <p>From an idea, an early MVP, or a product that needs fixing, ProdX brings CTO-level direction, product thinking, and senior engineering to turn it into a scalable operating product.</p>
+          <p>ProdX embeds as your fractional CTO, product, and senior engineering team. From an idea, early MVP, or product that needs fixing, we turn it into a scalable operating product.</p>
           <div className="founder-hero-actions">
             <Link href="/start-building?ref=hero" className="founder-primary-cta">Scope my product <ArrowRight size={18} /></Link>
             <a href="#work" className="founder-secondary-cta">See what we&apos;ve built <ArrowRight size={17} /></a>
@@ -245,6 +252,7 @@ const FounderPage: React.FC = () => (
                 <h3>{capability.title}</h3>
                 <p>{capability.text}</p>
                 <ul>{capability.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                <Link className="capability-link" href={capability.href}>{capability.cta} <ArrowRight size={14} /></Link>
               </BlurFade>
             );
           })}
@@ -342,7 +350,7 @@ const FounderPage: React.FC = () => (
         <div className="leverage-bento">
           {LEVERAGE.map((item, index) => {
             const Icon = item.icon;
-            return <BlurFade key={item.title} delay={index * 0.06} className={`leverage-card leverage-card-${index + 1}`}><Icon size={22} strokeWidth={1.6} /><h3>{item.title}</h3><p>{item.text}</p></BlurFade>;
+            return <BlurFade key={item.title} delay={index * 0.06} className={`leverage-card leverage-card-${index + 1}`}><Icon size={22} strokeWidth={1.6} /><h3>{item.title}</h3><p>{item.text}</p>{item.href && <Link className="leverage-link" href={item.href}>Explore readiness support <ArrowRight size={13} /></Link>}</BlurFade>;
           })}
         </div>
       </div>

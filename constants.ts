@@ -222,7 +222,7 @@ export const DETAILED_SERVICES: Record<string, DetailedServiceContent> = {
   strategy: {
     id: 'strategy',
     title: 'Product Strategy',
-    heroTitle: 'Build The Right Thing',
+    heroTitle: 'Fractional CTO Leadership',
     heroSubtitle: 'Don’t spend months building a product nobody wants. We validate your assumptions first.',
     intro: 'Our strategy phase is designed to de-risk your investment. We act as your fractional CTO and Product Manager to align technology with business goals.',
     offerings: [
@@ -242,7 +242,7 @@ export const DETAILED_SERVICES: Record<string, DetailedServiceContent> = {
   design: {
     id: 'design',
     title: 'Product Design',
-    heroTitle: 'Design That Converts',
+    heroTitle: 'Startup Product Design',
     heroSubtitle: 'We craft intuitive, beautiful interfaces that turn visitors into loyal users.',
     intro: 'Great technology fails without great usability. Our design process focuses on clarity, efficiency, and emotional connection.',
     offerings: [
@@ -262,7 +262,7 @@ export const DETAILED_SERVICES: Record<string, DetailedServiceContent> = {
   development: {
     id: 'development',
     title: 'Engineering',
-    heroTitle: 'Scalable Engineering',
+    heroTitle: 'MVP & Product Engineering',
     heroSubtitle: 'Robust, secure, and scalable code built by senior engineers who understand startups.',
     intro: 'We don’t just write code; we architect systems. We focus on speed-to-market without accumulating crippling technical debt.',
     offerings: [
@@ -282,7 +282,7 @@ export const DETAILED_SERVICES: Record<string, DetailedServiceContent> = {
   funding: {
     id: 'funding',
     title: 'Fundraising',
-    heroTitle: 'Get Funded',
+    heroTitle: 'Fundraising-Ready Product & Tech',
     heroSubtitle: 'Build the case before you raise the round.',
     intro: 'We help founders become fundable before fundraising starts: clarify the product story, prepare the technical narrative, and identify relevant capital sources. When there is genuine fit, we make thoughtful introductions through the partner network we have built over time.',
     offerings: [

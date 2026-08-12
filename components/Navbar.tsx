@@ -19,10 +19,7 @@ const Navbar: React.FC = () => {
   const isProductPage = pathname === '/' || pathname === '/product-incubator';
   const isMarketingPage = pathname === '/marketing';
   const isStartBuildingPage = pathname === '/start-building';
-  const productNavItems = NAV_ITEMS.map((item) => ({
-    ...item,
-    href: item.href === '/' ? '/product-incubator' : item.href.replace('/#', '/product-incubator#'),
-  }));
+  const productNavItems = NAV_ITEMS;
   const navItems = isMarketingPage
     ? [
         { label: 'Growth Pattern', href: '/marketing#growth-pattern', isExternal: true },
@@ -140,7 +137,7 @@ const Navbar: React.FC = () => {
               </Dialog.Close>
               <div className="mobile-ecosystem">
                 <p className="mobile-menu-label">ProdX ecosystem</p>
-                <Link href="/product-incubator" onClick={() => setIsMobileMenuOpen(false)} className={`mobile-ecosystem-link ${isProductPage ? 'is-current' : ''}`}>
+                <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className={`mobile-ecosystem-link ${isProductPage ? 'is-current' : ''}`}>
                   <span><small>Product</small><strong>Product Incubator</strong><em>Build and launch products</em></span><ArrowRight size={18} />
                 </Link>
                 <Link href="/marketing" onClick={() => setIsMobileMenuOpen(false)} className={`mobile-ecosystem-link ${pathname === '/marketing' ? 'is-current' : ''}`}>
@@ -180,7 +177,7 @@ const Navbar: React.FC = () => {
           <button type="button" onClick={() => setIsEcosystemOpen(false)} aria-label="Close ecosystem menu"><X size={18} /></button>
         </div>
         <div className="ecosystem-grid">
-          <Link href="/product-incubator" className={`ecosystem-card ecosystem-card-product ${isProductPage ? 'is-current' : ''}`}>
+          <Link href="/" className={`ecosystem-card ecosystem-card-product ${isProductPage ? 'is-current' : ''}`}>
             <div className="ecosystem-card-top"><span>Product</span>{isProductPage && <em>You are here</em>}</div>
             <h2>Product Incubator</h2>
             <p>From an early idea to a focused, operating product—with strategy, design, engineering, and technical leadership together.</p>

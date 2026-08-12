@@ -84,6 +84,8 @@
 .capability-card > p { margin-top: 1rem; color: rgba(245,242,236,.62); font-size: .94rem; line-height: 1.55; }
 .capability-card ul { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-top: auto; padding-top: 2rem; }
 .capability-card li { border-top: 1px solid rgba(245,242,236,.16); padding-top: .55rem; color: rgba(245,242,236,.72); font-size: .75rem; }
+.capability-link { display: inline-flex; align-items: center; gap: .4rem; width: fit-content; margin-top: 1.35rem; border-bottom: 1px solid rgba(245,242,236,.25); padding-bottom: .2rem; color: rgba(245,242,236,.75); font-size: .68rem; font-weight: 700; transition: color .2s ease, border-color .2s ease; }
+.capability-link:hover { border-color: var(--color-text-on-ink); color: var(--color-text-on-ink); }
 .leverage-strip { display: grid; grid-template-columns: 1fr 3fr; gap: 1rem; margin-top: 1.25rem; padding: 1rem 1.25rem; border: 1px solid rgba(245,242,236,.15); color: rgba(245,242,236,.48); font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .leverage-strip p { display: flex; align-items: center; justify-content: space-between; gap: .6rem; color: rgba(245,242,236,.78); font-size: inherit; }
 
@@ -143,6 +145,7 @@
 .leverage-card-1 h3 { color: var(--color-text-on-ink); }
 .leverage-card p { margin-top: .55rem; color: var(--color-ink-soft); font-size: .82rem; line-height: 1.5; }
 .leverage-card-1 p { color: rgba(245,242,236,.62); }
+.leverage-link { display: inline-flex; align-items: center; gap: .35rem; width: fit-content; margin-top: 1rem; border-bottom: 1px solid var(--color-border); padding-bottom: .18rem; color: var(--color-ink); font-size: .67rem; font-weight: 700; }
 
 .engagement-section { background: var(--color-bg); }
 .engagement-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 4rem; border: 1px solid var(--color-border); background: var(--color-border); }

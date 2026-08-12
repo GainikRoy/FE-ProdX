@@ -80,7 +80,7 @@ const D2CMarketingPage: React.FC = () => {
             <motion.em initial={reduceMotion ? false : { opacity: 0, y: 34, filter: 'blur(10px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: .72, delay: .3, ease: [0.22, 1, 0.36, 1] }}>growth pattern.</motion.em>
           </h1>
           <motion.div className="d2c-hero-foot" initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .48 }}>
-            <p>An integrated marketing system that has helped brands across categories move from ₹0 to ₹1 Cr in eight months.</p>
+            <p>An embedded D2C growth marketing team for strategy, creative, acquisition, conversion, and retention—with a pattern that has helped brands move from ₹0 to ₹1 Cr in eight months.</p>
             <Link href="/start-building?ref=marketing_hero" className="d2c-primary-cta">Start your growth plan <ArrowRight size={18} /></Link>
           </motion.div>
         </div>
