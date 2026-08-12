@@ -120,7 +120,7 @@ const Navbar: React.FC = () => {
         {isMarketingPage ? (
           <Link href="/start-building?ref=marketing_navbar" className="ui-btn ui-btn-primary nav-cta">Let&apos;s grow</Link>
         ) : (
-          <Link href="/start-building?ref=navbar" className="ui-btn ui-btn-primary nav-cta">Let&apos;s talk</Link>
+          <Link href="/start-building?ref=navbar" className="ui-btn ui-btn-primary nav-cta">Scope my product</Link>
         )}
 
         <Dialog.Root open={isMobileMenuOpen} onOpenChange={(open) => { setIsMobileMenuOpen(open); if (open) setIsEcosystemOpen(false); }}>
@@ -167,7 +167,7 @@ const Navbar: React.FC = () => {
               {isMarketingPage ? (
                 <Link href="/start-building?ref=marketing_navbar_mobile" onClick={() => setIsMobileMenuOpen(false)} className="ui-btn ui-btn-primary mobile-cta">Let&apos;s grow your brand</Link>
               ) : (
-                <Link href="/start-building?ref=navbar-mobile" onClick={() => setIsMobileMenuOpen(false)} className="ui-btn ui-btn-primary mobile-cta">Let&apos;s shape what&apos;s next</Link>
+                <Link href="/start-building?ref=navbar-mobile" onClick={() => setIsMobileMenuOpen(false)} className="ui-btn ui-btn-primary mobile-cta">Scope my product</Link>
               )}
             </Dialog.Content>
           </Dialog.Portal>

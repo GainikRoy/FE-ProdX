@@ -2,6 +2,7 @@ import { NavItem, ProcessStep, Feature, ServiceColumn, EngagementOption, Detaile
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '/', isExternal: false },
+  { label: 'Where We Enter', href: '/#where-we-enter', isExternal: true },
   { label: 'What We Do', href: '/#roles', isExternal: true },
   { label: 'Our Work', href: '/#work', isExternal: true },
   { label: 'How We Work', href: '/#how-we-work', isExternal: true },
@@ -10,9 +11,9 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const HERO_CONTENT = {
-  title: "Your CTO, product team, and growth partner—from day one.",
-  subtitle: "Product strategy, engineering, automation, and capital readiness—in one embedded team.",
-  cta: "Let’s shape what’s next"
+  title: "Your product & technology team—before you build one.",
+  subtitle: "CTO-level direction, product thinking, and senior engineering in one embedded team.",
+  cta: "Scope my product"
 };
 
 export const ABOUT_CONTENT = {
@@ -319,14 +320,14 @@ export const ENGAGEMENT_CONTENT = {
 
 export const ENGAGEMENT_MODELS: EngagementOption[] = [
   {
-    title: "Fixed Scope",
-    subtitle: "For a clearly defined project",
-    features: ["Defined Deliverables", "Fixed Budget", "4-8 Week Timeline", "Clear Roadmap"]
+    title: "Project",
+    subtitle: "For a clearly defined outcome",
+    features: ["Product Discovery", "MVP or Prototype", "Architecture Project", "Product Rebuild"]
   },
   {
-    title: "Retainer",
-    subtitle: "For ongoing product work",
-    features: ["Dedicated Team", "Monthly Fee", "Continuous Iteration", "Scale as needed"]
+    title: "Embedded Team",
+    subtitle: "For ongoing product and technology ownership",
+    features: ["CTO Leadership", "Product Direction", "Senior Engineering", "Continuous Iteration"]
   },
   {
     title: "Co-Build",
