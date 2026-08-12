@@ -22,7 +22,14 @@ const organizationSchema = {
       name: SITE_NAME,
       alternateName: 'ProdXStudio',
       url: absoluteUrl('/'),
-      logo: absoluteUrl('/prodx-studio-logo.png'),
+      logo: {
+        '@type': 'ImageObject',
+        url: absoluteUrl('/prodx-studio-icon-512.png'),
+        contentUrl: absoluteUrl('/prodx-studio-icon-512.png'),
+        width: 512,
+        height: 512,
+        caption: 'ProdX Studio',
+      },
       description:
         'An embedded product and technology partner providing fractional CTO leadership, product strategy, UX, software engineering, automation, and fundraising readiness for startups.',
       email: 'hello@prodxstudio.com',

@@ -26,6 +26,14 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/prodx-studio-icon-512.png', type: 'image/png', sizes: '512x512' },
+    ],
+    shortcut: [{ url: '/prodx-studio-icon-512.png', type: 'image/png' }],
+    apple: [{ url: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' }],
+  },
   formatDetection: {
     email: false,
     address: false,
