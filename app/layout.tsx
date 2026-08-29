@@ -27,10 +27,9 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   icons: {
-    icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/prodx-studio-icon-512.png', type: 'image/png', sizes: '512x512' },
-    ],
+    // Use one stable, square raster favicon as Google's primary candidate.
+    // The same asset is also the Organization logo on the home page.
+    icon: [{ url: '/prodx-studio-icon-512.png', type: 'image/png', sizes: '512x512' }],
     shortcut: [{ url: '/prodx-studio-icon-512.png', type: 'image/png' }],
     apple: [{ url: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' }],
   },

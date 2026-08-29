@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 
 export const SITE_NAME = 'ProdX Studio';
-export const SITE_URL = 'https://prodxstudio.com';
+// The apex domain redirects to www in production. Keep every canonical,
+// structured-data, sitemap, and image URL on the final (200) hostname so
+// crawlers do not receive conflicting site-level signals.
+export const SITE_URL = 'https://www.prodxstudio.com';
 export const DEFAULT_DESCRIPTION =
   'ProdX embeds as the product and technology team startups need—from product strategy and fractional CTO leadership to MVP development and scale.';
 

@@ -30,6 +30,8 @@ const organizationSchema = {
         height: 512,
         caption: 'ProdX Studio',
       },
+      image: absoluteUrl('/prodx-studio-icon-512.png'),
+      sameAs: ['https://www.instagram.com/prodxstudio/'],
       description:
         'An embedded product and technology partner providing fractional CTO leadership, product strategy, UX, software engineering, automation, and fundraising readiness for startups.',
       email: 'hello@prodxstudio.com',
