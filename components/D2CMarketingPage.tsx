@@ -75,9 +75,9 @@ const D2CMarketingPage: React.FC = () => {
           </motion.p>
           <h1 id="d2c-hero-title">
             {['Different brands.', 'One consistently repeated'].map((line, index) => (
-              <motion.span key={line} initial={reduceMotion ? false : { opacity: 0, y: 34, filter: 'blur(10px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: .72, delay: .08 + index * .11, ease: [0.22, 1, 0.36, 1] }}>{line}</motion.span>
+              <motion.span key={line} initial={reduceMotion ? false : { y: 34, filter: 'blur(10px)' }} animate={{ y: 0, filter: 'blur(0px)' }} transition={{ duration: .72, delay: .08 + index * .11, ease: [0.22, 1, 0.36, 1] }}>{line}</motion.span>
             ))}
-            <motion.em initial={reduceMotion ? false : { opacity: 0, y: 34, filter: 'blur(10px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: .72, delay: .3, ease: [0.22, 1, 0.36, 1] }}>growth pattern.</motion.em>
+            <motion.em initial={reduceMotion ? false : { y: 34, filter: 'blur(10px)' }} animate={{ y: 0, filter: 'blur(0px)' }} transition={{ duration: .72, delay: .3, ease: [0.22, 1, 0.36, 1] }}>growth pattern.</motion.em>
           </h1>
           <motion.div className="d2c-hero-foot" initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .48 }}>
             <p>An embedded D2C growth marketing team for strategy, creative, acquisition, conversion, and retention—with a pattern that has helped brands move from ₹0 to ₹1 Cr in eight months.</p>

@@ -179,21 +179,21 @@ const Navbar: React.FC = () => {
         <div className="ecosystem-grid">
           <Link href="/" className={`ecosystem-card ecosystem-card-product ${isProductPage ? 'is-current' : ''}`}>
             <div className="ecosystem-card-top"><span>Product</span>{isProductPage && <em>You are here</em>}</div>
-            <h2>Product Incubator</h2>
+            <span className="ecosystem-card-title">Product Incubator</span>
             <p>From an early idea to a focused, operating product—with strategy, design, engineering, and technical leadership together.</p>
             <small>Strategy · UX · Engineering · Launch</small>
             <strong>Explore Product Incubator <ArrowRight size={16} /></strong>
           </Link>
           <Link href="/marketing" className={`ecosystem-card ecosystem-card-marketing ${pathname === '/marketing' ? 'is-current' : ''}`}>
             <div className="ecosystem-card-top"><span>Growth</span>{pathname === '/marketing' && <em>You are here</em>}</div>
-            <h2>Marketing</h2>
+            <span className="ecosystem-card-title">Marketing</span>
             <p>A connected marketing system across positioning, creative, acquisition, conversion, and retention.</p>
             <small>Strategy · Creative · Performance · Retention</small>
             <strong>Explore Marketing <ArrowRight size={16} /></strong>
           </Link>
           <a href="https://www.ciruss.in/" target="_blank" rel="noopener noreferrer" className="ecosystem-card ecosystem-card-ciruss">
             <div className="ecosystem-card-top"><span>Operations</span><em>Our product</em></div>
-            <h2>Ciruss OS</h2>
+            <span className="ecosystem-card-title">Ciruss OS</span>
             <p>The operating system for Indian D2C brands managing compliance, RTO, inventory, and WhatsApp commerce.</p>
             <small>Compliance · RTO · Inventory · WhatsApp</small>
             <strong>Visit Ciruss OS <ArrowUpRight size={16} /></strong>

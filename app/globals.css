@@ -3,7 +3,7 @@
      reapplied for a light-first template instead of a dark/cream inversion. */
   --color-ink: #2b2b2b;
   --color-ink-soft: rgba(43, 43, 43, 0.7);
-  --color-ink-muted: rgba(43, 43, 43, 0.55);
+  --color-ink-muted: rgba(43, 43, 43, 0.68); /* min alpha for 4.5:1 on --color-bg-alt */
   --color-ink-faint: rgba(43, 43, 43, 0.1);
 
   --color-bg: #faf8f4;

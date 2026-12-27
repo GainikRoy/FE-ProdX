@@ -11,6 +11,8 @@ interface BlurFadeProps {
   blur?: number;
   amount?: number;
   as?: 'div' | 'section' | 'li';
+  /** Set false for above-the-fold LCP text: an opacity-0 start delays LCP until JS runs. */
+  fade?: boolean;
 }
 
 /**
@@ -25,12 +27,13 @@ const BlurFade: React.FC<BlurFadeProps> = ({
   blur = 4,
   amount = 0.25,
   as = 'div',
+  fade = true,
 }) => {
   const reduce = useReducedMotion();
   const [animating, setAnimating] = React.useState(true);
 
   const variants: Variants = {
-    hidden: { opacity: 0, y: offset, filter: `blur(${blur}px)` },
+    hidden: { ...(fade ? { opacity: 0 } : {}), y: offset, filter: `blur(${blur}px)` },
     visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
   };
 

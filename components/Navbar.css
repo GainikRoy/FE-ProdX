@@ -223,12 +223,14 @@
 .ecosystem-card-ciruss .ecosystem-card-top span,
 .ecosystem-card-ciruss .ecosystem-card-top em,
 .ecosystem-card-ciruss small {
-  color: rgba(245, 242, 236, 0.5);
+  color: rgba(245, 242, 236, 0.6);
 }
 
 .ecosystem-card-ciruss .ecosystem-card-top em { background: rgba(255, 255, 255, 0.08); }
 
-.ecosystem-card h2 {
+.ecosystem-card-title {
+  display: block;
+  font-weight: 700;
   margin-top: 1.4rem;
   color: var(--color-ink);
   font-size: 1.55rem;
@@ -236,7 +238,7 @@
   line-height: 1;
 }
 
-.ecosystem-card-ciruss h2 { color: var(--color-text-on-ink); }
+.ecosystem-card-ciruss .ecosystem-card-title { color: var(--color-text-on-ink); }
 
 .ecosystem-card > p {
   margin-top: 0.65rem;
@@ -255,7 +257,7 @@
   line-height: 1.4;
 }
 
-.ecosystem-card-ciruss small { color: rgba(245, 242, 236, 0.5); }
+.ecosystem-card-ciruss small { color: rgba(245, 242, 236, 0.6); }
 
 .ecosystem-card > strong {
   display: inline-flex;
@@ -361,7 +363,7 @@
 .mobile-ecosystem-link strong { margin-top: .1rem; color: var(--color-ink); font-size: .92rem; }
 .mobile-ecosystem-link em { margin-top: .05rem; color: var(--color-ink-muted); font-size: .68rem; font-style: normal; }
 .mobile-ecosystem-ciruss { border-left: 3px solid #f21b1b; background: #222; }
-.mobile-ecosystem-ciruss small, .mobile-ecosystem-ciruss em { color: rgba(245,242,236,.5); }
+.mobile-ecosystem-ciruss small, .mobile-ecosystem-ciruss em { color: rgba(245,242,236,.6); }
 .mobile-ecosystem-ciruss strong, .mobile-ecosystem-ciruss > svg { color: var(--color-text-on-ink); }
 .mobile-page-nav { gap: .2rem; }
 .mobile-page-nav .mobile-menu-label { margin-bottom: .35rem; }

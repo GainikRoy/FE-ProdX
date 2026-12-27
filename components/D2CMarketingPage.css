@@ -31,27 +31,27 @@
 .d2c-chart-card { margin-top: 3.5rem; overflow: hidden; border-radius: var(--radius-lg); padding: 2rem; background: var(--color-ink); color: var(--color-text-on-ink); box-shadow: var(--shadow-soft); }
 .d2c-chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
 .d2c-chart-head div { display: grid; gap: .25rem; }
-.d2c-chart-head span, .d2c-chart-head p { color: rgba(245,242,236,.5); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.d2c-chart-head span, .d2c-chart-head p { color: rgba(245,242,236,.6); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .d2c-chart-head strong { font-size: clamp(2rem, 4vw, 3.6rem); letter-spacing: -.06em; line-height: 1; }
 .d2c-chart-wrap { position: relative; margin-top: 2rem; padding-left: 3.2rem; }
 .d2c-chart-wrap svg { display: block; width: 100%; height: auto; }
 .d2c-chart-gridline { stroke: rgba(245,242,236,.12); stroke-width: 1; stroke-dasharray: 3 6; }
-.d2c-chart-y { position: absolute; left: 0; top: 8%; bottom: 9%; display: flex; flex-direction: column; justify-content: space-between; color: rgba(245,242,236,.48); font-size: .68rem; }
-.d2c-chart-x { display: flex; justify-content: space-between; padding: 0 2.5%; color: rgba(245,242,236,.45); font-size: .68rem; }
+.d2c-chart-y { position: absolute; left: 0; top: 8%; bottom: 9%; display: flex; flex-direction: column; justify-content: space-between; color: rgba(245,242,236,.6); font-size: .68rem; }
+.d2c-chart-x { display: flex; justify-content: space-between; padding: 0 2.5%; color: rgba(245,242,236,.6); font-size: .68rem; }
 .d2c-chart-x strong { color: var(--color-text-on-ink); }
 .d2c-pattern-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 2rem; border-top: 1px solid rgba(245,242,236,.16); border-bottom: 1px solid rgba(245,242,236,.16); }
 .d2c-pattern-stats div { display: grid; gap: .2rem; padding: 1.25rem; border-right: 1px solid rgba(245,242,236,.16); }
 .d2c-pattern-stats div:last-child { border-right: 0; }
 .d2c-pattern-stats strong { font-size: 1rem; }
-.d2c-pattern-stats span { color: rgba(245,242,236,.48); font-size: .72rem; }
-.d2c-chart-note { margin-top: 1rem !important; color: rgba(245,242,236,.42); font-size: .72rem; line-height: 1.5; }
+.d2c-pattern-stats span { color: rgba(245,242,236,.6); font-size: .72rem; }
+.d2c-chart-note { margin-top: 1rem !important; color: rgba(245,242,236,.6); font-size: .72rem; line-height: 1.5; }
 
 .d2c-roles-section, .d2c-process-section, .d2c-cta-section { padding: 8rem 0; background: var(--color-ink); color: var(--color-text-on-ink); }
-.d2c-section-intro-light .d2c-kicker, .d2c-process-sticky .d2c-kicker, .d2c-cta-section .d2c-kicker { color: rgba(245,242,236,.52); }
+.d2c-section-intro-light .d2c-kicker, .d2c-process-sticky .d2c-kicker, .d2c-cta-section .d2c-kicker { color: rgba(245,242,236,.6); }
 .d2c-section-intro-light h2, .d2c-process-sticky h2, .d2c-cta-section h2 { color: var(--color-text-on-ink); }
 .d2c-role-list { margin-top: 4.5rem; border-top: 1px solid rgba(245,242,236,.22); }
 .d2c-role-row { display: grid; grid-template-columns: 1fr 2fr 3fr; gap: 2rem; align-items: baseline; padding: 1.8rem 0; border-bottom: 1px solid rgba(245,242,236,.22); }
-.d2c-role-row > span { color: rgba(245,242,236,.48); font-size: .75rem; font-weight: 700; }
+.d2c-role-row > span { color: rgba(245,242,236,.6); font-size: .75rem; font-weight: 700; }
 .d2c-role-row h3 { font-size: clamp(1.4rem, 2.4vw, 2.1rem); letter-spacing: -.045em; }
 .d2c-role-row p { color: rgba(245,242,236,.65); font-size: .98rem; line-height: 1.55; }
 
@@ -71,7 +71,7 @@
 .d2c-process-sticky > p:last-child { color: rgba(245,242,236,.65); }
 .d2c-process-list { border-top: 1px solid rgba(245,242,236,.2); }
 .d2c-process-list li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.55rem 0; border-bottom: 1px solid rgba(245,242,236,.2); }
-.d2c-process-list li > span { color: rgba(245,242,236,.48); font-size: .75rem; font-weight: 700; }
+.d2c-process-list li > span { color: rgba(245,242,236,.6); font-size: .75rem; font-weight: 700; }
 .d2c-process-list h3 { font-size: 1.35rem; letter-spacing: -.035em; }
 .d2c-process-list p { margin-top: .35rem; color: rgba(245,242,236,.65); font-size: .92rem; line-height: 1.5; }
 
@@ -90,7 +90,7 @@
 .d2c-engagement-card li { display: flex; align-items: flex-start; gap: .45rem; color: var(--color-ink-soft); font-size: .87rem; }
 .d2c-engagement-card li svg { flex: 0 0 auto; margin-top: .1rem; }
 .d2c-engagement-card-dark { background: var(--color-ink); color: var(--color-text-on-ink); }
-.d2c-engagement-card-dark > span, .d2c-engagement-card-dark > p { color: rgba(245,242,236,.52); }
+.d2c-engagement-card-dark > span, .d2c-engagement-card-dark > p { color: rgba(245,242,236,.6); }
 .d2c-engagement-card-dark li { color: rgba(245,242,236,.72); }
 
 .d2c-channels-section { border-top: 1px solid var(--color-border); background: var(--color-bg-alt); }
@@ -106,9 +106,9 @@
 .d2c-cta-inner > p { max-width: 540px; margin-top: 1.5rem; color: rgba(245,242,236,.65); font-size: 1.05rem; line-height: 1.5; }
 .d2c-primary-cta-light { margin-top: 2rem; background: var(--color-text-on-ink); color: var(--color-ink); }
 .d2c-primary-cta-light:hover { background: #fff; }
-.d2c-footer { width: 100%; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 2rem; margin-top: 6rem; padding-top: 1.2rem; border-top: 1px solid rgba(245,242,236,.2); color: rgba(245,242,236,.5); font-size: .8rem; }
+.d2c-footer { width: 100%; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 2rem; margin-top: 6rem; padding-top: 1.2rem; border-top: 1px solid rgba(245,242,236,.2); color: rgba(245,242,236,.6); font-size: .8rem; }
 .d2c-footer-contact { display: grid; gap: .5rem; font-style: normal; }
-.d2c-contact-label { color: rgba(245,242,236,.38); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.d2c-contact-label { color: rgba(245,242,236,.6); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .d2c-footer-contact > a, .d2c-phone-row { display: flex; align-items: center; gap: .45rem; }
 .d2c-footer-contact svg { flex: 0 0 auto; color: rgba(245,242,236,.4); }
 .d2c-footer-contact a { width: fit-content; color: rgba(245,242,236,.7); transition: color .2s ease; }

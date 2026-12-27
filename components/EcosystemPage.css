@@ -28,7 +28,7 @@
 .ecosystem-network-product { left: 79%; top: 24%; }
 .ecosystem-network-marketing { left: 79%; top: 79%; }
 .ecosystem-network-ciruss { left: 14%; top: 62%; border-left: 3px solid #ef2525; background: #222; color: var(--color-text-on-ink); }
-.ecosystem-network-ciruss small { color: rgba(245,242,236,.5); }
+.ecosystem-network-ciruss small { color: rgba(245,242,236,.6); }
 .ecosystem-primary-cta { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: .7rem; border-radius: 999px; padding: 1rem 1.3rem; background: var(--color-ink); color: var(--color-text-on-ink); font-size: .9rem; font-weight: 700; transition: transform .2s ease, background .2s ease; }
 .ecosystem-primary-cta:hover { transform: translateY(-3px); background: #000; }
 
@@ -47,13 +47,13 @@
 .ecosystem-shared-context { display: flex; align-items: center; justify-content: center; gap: .5rem; width: fit-content; margin: 1.5rem auto 0 !important; border: 1px solid var(--color-border); border-radius: 999px; padding: .55rem .8rem; background: rgba(255,255,255,.55); color: var(--color-ink-muted); font-size: .7rem; font-weight: 650; backdrop-filter: blur(8px); }
 
 .ecosystem-pillars-section { padding: 8rem 0; background: var(--color-ink); color: var(--color-text-on-ink); }
-.ecosystem-section-intro-light .ecosystem-kicker { color: rgba(245,242,236,.5); }
+.ecosystem-section-intro-light .ecosystem-kicker { color: rgba(245,242,236,.6); }
 .ecosystem-section-intro-light h2 { color: var(--color-text-on-ink); }
 .ecosystem-pillar-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 4rem; background: rgba(245,242,236,.18); }
 .ecosystem-pillar-list > div { display: flex; }
 .ecosystem-pillar { min-height: 480px; display: flex; flex: 1; flex-direction: column; padding: 2rem; background: #323232; transition: transform .25s ease, background .25s ease; }
 .ecosystem-pillar:hover { position: relative; z-index: 1; transform: translateY(-5px); background: #383838; }
-.ecosystem-pillar-number { display: flex; align-items: center; justify-content: space-between; color: rgba(245,242,236,.48); }
+.ecosystem-pillar-number { display: flex; align-items: center; justify-content: space-between; color: rgba(245,242,236,.6); }
 .ecosystem-pillar-number span { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .ecosystem-pillar h3 { margin-top: 4rem; color: var(--color-text-on-ink); font-size: 2rem; letter-spacing: -.055em; }
 .ecosystem-pillar > div:nth-child(2) > p { margin-top: .65rem; color: rgba(245,242,236,.62); font-size: .9rem; line-height: 1.55; }
@@ -91,14 +91,14 @@
 
 .ecosystem-cta-section { padding: 8rem 0 2.1rem; background: var(--color-ink); color: var(--color-text-on-ink); }
 .ecosystem-cta-inner { display: flex; flex-direction: column; align-items: flex-start; }
-.ecosystem-cta-section .ecosystem-kicker { color: rgba(245,242,236,.5); }
+.ecosystem-cta-section .ecosystem-kicker { color: rgba(245,242,236,.6); }
 .ecosystem-cta-section h2 { color: var(--color-text-on-ink); }
 .ecosystem-cta-section h2 em { color: rgba(245,242,236,.7); }
 .ecosystem-cta-inner > p { max-width: 540px; margin-top: 1.5rem; color: rgba(245,242,236,.65); font-size: 1.05rem; line-height: 1.5; }
 .ecosystem-primary-cta-light { margin-top: 2rem; background: var(--color-text-on-ink); color: var(--color-ink); }
-.ecosystem-footer { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 6rem; padding-top: 1.2rem; border-top: 1px solid rgba(245,242,236,.2); color: rgba(245,242,236,.5); font-size: .8rem; }
+.ecosystem-footer { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 6rem; padding-top: 1.2rem; border-top: 1px solid rgba(245,242,236,.2); color: rgba(245,242,236,.6); font-size: .8rem; }
 .ecosystem-footer address { display: grid; gap: .5rem; font-style: normal; }
-.ecosystem-footer address > span { color: rgba(245,242,236,.38); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.ecosystem-footer address > span { color: rgba(245,242,236,.6); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .ecosystem-footer address > a, .ecosystem-footer address > div { display: flex; align-items: flex-start; gap: .45rem; width: fit-content; color: rgba(245,242,236,.7); }
 .ecosystem-footer address svg { flex: 0 0 auto; margin-top: .14rem; color: rgba(245,242,236,.4); }
 .ecosystem-footer address i { color: rgba(245,242,236,.25); font-style: normal; }

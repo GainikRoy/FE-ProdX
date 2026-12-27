@@ -162,9 +162,9 @@ const FounderPage: React.FC = () => (
           <p className="founder-kicker"><span className="signal-dot" /> Product Incubator · Embedded product & technology</p>
         </BlurFade>
         <h1 id="founder-hero-title">
-          <BlurFade delay={0.12}><span>Your product &amp;</span></BlurFade>
-          <BlurFade delay={0.2}><span>technology team—</span></BlurFade>
-          <BlurFade delay={0.28}><em>before you build one.</em></BlurFade>
+          <BlurFade delay={0.12} fade={false}><span>Your product &amp;</span></BlurFade>
+          <BlurFade delay={0.2} fade={false}><span>technology team—</span></BlurFade>
+          <BlurFade delay={0.28} fade={false}><em>before you build one.</em></BlurFade>
         </h1>
         <BlurFade delay={0.38} className="founder-hero-copy">
           <p>ProdX embeds as your fractional CTO, product, and senior engineering team. From an idea, early MVP, or product that needs fixing, we turn it into a scalable operating product.</p>
@@ -184,7 +184,7 @@ const FounderPage: React.FC = () => (
       <Marquee>
         <div className="brand-list brand-marquee-list">
           {MARKET_BRANDS.map((brand) => (
-            <a key={brand.name} className="brand-lockup" href={brand.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${brand.name}`}>
+            <a key={brand.name} className="brand-lockup" href={brand.url} target="_blank" rel="noopener noreferrer">
               <span className="brand-mark" aria-hidden="true"><span>{brand.mark}</span><img src={brand.logo} alt="" width="44" height="44" /></span>
               <span className="brand-name">{brand.name}</span>
             </a>
