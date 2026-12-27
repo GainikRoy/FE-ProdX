@@ -66,8 +66,8 @@ const CORE_CAPABILITIES = [
   {
     number: '01',
     icon: Compass,
-    title: 'CTO leadership',
-    text: 'Embedded, fractional CTO leadership across architecture, infrastructure, feasibility, scalability, and the decisions that shape the roadmap.',
+    title: 'Fractional CTO',
+    text: 'Embedded technical leadership across architecture, infrastructure, feasibility, scalability, and the decisions that shape the roadmap.',
     items: ['Technical strategy', 'Architecture', 'Infrastructure', 'Engineering decisions'],
     href: '/service/strategy',
     cta: 'Explore fractional CTO services',
@@ -75,7 +75,7 @@ const CORE_CAPABILITIES = [
   {
     number: '02',
     icon: PenTool,
-    title: 'Product',
+    title: 'Product design',
     text: 'Product thinking that defines what should be built, for whom, and in what order—before expensive engineering decisions are made.',
     items: ['Discovery', 'User journeys', 'UX & prototyping', 'MVP definition'],
     href: '/service/design',
@@ -84,7 +84,7 @@ const CORE_CAPABILITIES = [
   {
     number: '03',
     icon: Code2,
-    title: 'Engineering',
+    title: 'MVP & software development',
     text: 'Senior execution across the product stack, from first release to the infrastructure and systems required for an operating company.',
     items: ['Web & mobile', 'Backend & APIs', 'Cloud & DevOps', 'AI & data'],
     href: '/service/development',
@@ -162,12 +162,12 @@ const FounderPage: React.FC = () => (
           <p className="founder-kicker"><span className="signal-dot" /> Product Incubator · Embedded product & technology</p>
         </BlurFade>
         <h1 id="founder-hero-title">
-          <BlurFade delay={0.12} fade={false}><span>Your product &amp;</span></BlurFade>
-          <BlurFade delay={0.2} fade={false}><span>technology team—</span></BlurFade>
-          <BlurFade delay={0.28} fade={false}><em>before you build one.</em></BlurFade>
+          <BlurFade delay={0.12} fade={false}><span>Fractional CTO</span></BlurFade>{' '}
+          <BlurFade delay={0.2} fade={false}><span>&amp; product team</span></BlurFade>{' '}
+          <BlurFade delay={0.28} fade={false}><em>for startups.</em></BlurFade>
         </h1>
         <BlurFade delay={0.38} className="founder-hero-copy">
-          <p>ProdX embeds as your fractional CTO, product, and senior engineering team. From an idea, early MVP, or product that needs fixing, we turn it into a scalable operating product.</p>
+          <p>Startup product development, before you build the team in-house. ProdX embeds as your fractional CTO, product, and senior engineering team, from idea and MVP development to a product that scales.</p>
           <div className="founder-hero-actions">
             <Link href="/start-building?ref=hero" className="founder-primary-cta">Scope my product <ArrowRight size={18} /></Link>
             <a href="#work" className="founder-secondary-cta">See what we&apos;ve built <ArrowRight size={17} /></a>
@@ -197,7 +197,7 @@ const FounderPage: React.FC = () => (
       <div className="container">
         <BlurFade className="section-intro">
           <p className="founder-kicker">Where we enter</p>
-          <h2>Start where you are.<br /><em>We take it forward.</em></h2>
+          <h2>From startup idea to MVP.<br /><em>From MVP to scale.</em></h2>
           <p>You do not need to assemble a CTO, product manager, designer, and engineering team before the product can move.</p>
         </BlurFade>
         <div className="entry-grid">
@@ -240,7 +240,7 @@ const FounderPage: React.FC = () => (
       <div className="container">
         <BlurFade className="section-intro section-intro-light">
           <p className="founder-kicker">Your embedded product organization</p>
-          <h2>One team. Three core capabilities.</h2>
+          <h2>Fractional CTO, product design, and engineering in one team.</h2>
           <p>Not a hand-off between vendors. A senior, embedded team making product and technology decisions together.</p>
         </BlurFade>
         <div className="capability-grid">
@@ -268,7 +268,7 @@ const FounderPage: React.FC = () => (
       <div className="container">
         <BlurFade className="section-intro">
           <p className="founder-kicker">Selected work · Organized by product challenge</p>
-          <h2>We specialize in building and transforming technology products.</h2>
+          <h2>Startup products we&apos;ve built, launched, and rescued.</h2>
           <p>Different markets. The same job: enter at the hard part, take ownership, and move the product to its next meaningful stage.</p>
         </BlurFade>
 
@@ -326,7 +326,7 @@ const FounderPage: React.FC = () => (
       <div className="container">
         <BlurFade className="section-intro section-intro-light">
           <p className="founder-kicker">How ProdX builds</p>
-          <h2>We own the journey,<br />not just development.</h2>
+          <h2>Our MVP development process, from scope to growth.</h2>
         </BlurFade>
         <div className="process-flow">
           <AnimatedBeamFlow />
@@ -343,7 +343,7 @@ const FounderPage: React.FC = () => (
       <div className="container beyond-layout">
         <BlurFade className="beyond-heading">
           <p className="founder-kicker">Beyond the product</p>
-          <h2>Built for the next milestone.</h2>
+          <h2>Ready for fundraising, automation, and scale.</h2>
           <p>Shipping is rarely the final milestone. We help founders build the product and technical foundations required for traction, fundraising, and scale.</p>
           <div className="milestone-line"><span>Idea</span><i /><span>Product</span><i /><span>Launch</span><i /><span>Traction</span><i /><span>Fundraise</span><i /><span>Scale</span></div>
         </BlurFade>

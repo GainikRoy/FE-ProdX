@@ -74,13 +74,13 @@ const D2CMarketingPage: React.FC = () => {
             ProdX Studio · Marketing
           </motion.p>
           <h1 id="d2c-hero-title">
-            {['Different brands.', 'One consistently repeated'].map((line, index) => (
-              <motion.span key={line} initial={reduceMotion ? false : { y: 34, filter: 'blur(10px)' }} animate={{ y: 0, filter: 'blur(0px)' }} transition={{ duration: .72, delay: .08 + index * .11, ease: [0.22, 1, 0.36, 1] }}>{line}</motion.span>
+            {['Growth marketing', 'agency for'].map((line, index) => (
+              <React.Fragment key={line}><motion.span initial={reduceMotion ? false : { y: 34, filter: 'blur(10px)' }} animate={{ y: 0, filter: 'blur(0px)' }} transition={{ duration: .72, delay: .08 + index * .11, ease: [0.22, 1, 0.36, 1] }}>{line}</motion.span>{' '}</React.Fragment>
             ))}
-            <motion.em initial={reduceMotion ? false : { y: 34, filter: 'blur(10px)' }} animate={{ y: 0, filter: 'blur(0px)' }} transition={{ duration: .72, delay: .3, ease: [0.22, 1, 0.36, 1] }}>growth pattern.</motion.em>
+            <motion.em initial={reduceMotion ? false : { y: 34, filter: 'blur(10px)' }} animate={{ y: 0, filter: 'blur(0px)' }} transition={{ duration: .72, delay: .3, ease: [0.22, 1, 0.36, 1] }}>D2C brands.</motion.em>
           </h1>
           <motion.div className="d2c-hero-foot" initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65, delay: .48 }}>
-            <p>An embedded D2C growth marketing team for strategy, creative, acquisition, conversion, and retention—with a pattern that has helped brands move from ₹0 to ₹1 Cr in eight months.</p>
+            <p>Your embedded D2C marketing team in India for strategy, creative, acquisition, conversion, and retention—with a pattern that has helped brands move from ₹0 to ₹1 Cr in eight months.</p>
             <Link href="/start-building?ref=marketing_hero" className="d2c-primary-cta">Start your growth plan <ArrowRight size={18} /></Link>
           </motion.div>
         </div>
@@ -130,14 +130,14 @@ const D2CMarketingPage: React.FC = () => {
 
       <section id="what-we-do" className="d2c-roles-section">
         <div className="container">
-          <motion.div className="d2c-section-intro d2c-section-intro-light" {...rise()}><p className="d2c-kicker">One team, four roles</p><h2>The whole growth system, working together.</h2></motion.div>
+          <motion.div className="d2c-section-intro d2c-section-intro-light" {...rise()}><p className="d2c-kicker">One team, four roles</p><h2>Your full D2C marketing team, from strategy to retention.</h2></motion.div>
           <div className="d2c-role-list">{ROLES.map(([number, title, text], index) => <motion.article className="d2c-role-row" key={number} {...rise(index * .06)}><span>{number}</span><h3>{title}</h3><p>{text}</p></motion.article>)}</div>
         </div>
       </section>
 
       <section id="brands" className="d2c-proof-section">
         <div className="container">
-          <motion.div className="d2c-section-intro" {...rise()}><p className="d2c-kicker">The pattern in practice</p><h2>Built for different categories. Run on the same fundamentals.</h2></motion.div>
+          <motion.div className="d2c-section-intro" {...rise()}><p className="d2c-kicker">The pattern in practice</p><h2>D2C and consumer brands we market and grow.</h2></motion.div>
           <div className="d2c-proof-grid">
             {BRANDS.map((brand, index) => <motion.article className={index === 0 ? 'd2c-proof-card d2c-proof-card-featured' : 'd2c-proof-card'} key={brand.name} {...rise(index * .06)}><div className="d2c-proof-top"><span>{brand.category}</span><span>0{index + 1}</span></div><div className="d2c-proof-logo"><b>{brand.mark}</b><img src={brand.logo} alt="" onError={(event) => { event.currentTarget.style.display = 'none'; }} /></div><a className="d2c-proof-title" href={brand.url} target="_blank" rel="noopener noreferrer"><h3>{brand.name}</h3><ArrowUpRight size={18} /></a><p>{brand.summary ?? 'Strategy, creative, acquisition, conversion, and retention working as one connected marketing system.'}</p></motion.article>)}
           </div>
@@ -146,7 +146,7 @@ const D2CMarketingPage: React.FC = () => {
 
       <section id="how-we-grow" className="d2c-process-section">
         <div className="container d2c-process-layout">
-          <motion.div className="d2c-process-sticky" {...rise()}><p className="d2c-kicker">How we market and grow</p><h2>A repeatable marketing system, not disconnected campaigns.</h2><p>Each stage produces the evidence, creative learning, and operating rhythm needed for the next.</p></motion.div>
+          <motion.div className="d2c-process-sticky" {...rise()}><p className="d2c-kicker">How we market and grow</p><h2>A repeatable D2C growth strategy, not disconnected campaigns.</h2><p>Each stage produces the evidence, creative learning, and operating rhythm needed for the next.</p></motion.div>
           <ol className="d2c-process-list">{GROWTH_STEPS.map(([number, title, text], index) => <motion.li key={number} {...rise(index * .05)}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div></motion.li>)}</ol>
         </div>
       </section>
@@ -167,7 +167,7 @@ const D2CMarketingPage: React.FC = () => {
 
       <section className="d2c-channels-section">
         <div className="container d2c-channels-layout">
-          <motion.div {...rise()}><p className="d2c-kicker">Channel capabilities</p><h2>The right channel mix—not every channel at once.</h2></motion.div>
+          <motion.div {...rise()}><p className="d2c-kicker">Channel capabilities</p><h2>Performance marketing, SEO, and retention—in the right mix.</h2></motion.div>
           <motion.ul {...rise(.08)}>{CHANNELS.map(channel => <li key={channel}><Check size={17} />{channel}</li>)}</motion.ul>
         </div>
       </section>

@@ -37,10 +37,10 @@ export const buildPageMetadata = ({
     description,
     images: [
       {
-        url: '/opengraph-image',
+        url: '/og.png',
         width: 1200,
         height: 630,
-        alt: 'ProdX Studio — embedded product and technology team for startups',
+        alt: 'ProdX Studio — fractional CTO and product team for startups',
       },
     ],
   },
@@ -48,7 +48,7 @@ export const buildPageMetadata = ({
     card: 'summary_large_image',
     title,
     description,
-    images: ['/opengraph-image'],
+    images: ['/og.png'],
   },
   robots: {
     index,
