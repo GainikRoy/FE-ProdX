@@ -78,3 +78,20 @@ export interface DetailedServiceContent {
   deliverables: string[];
   cta: string;
 }
+
+
+interface TitledText {
+  title: string;
+  text: string;
+}
+
+/** Long-form sections for a service page, rendered below the core offer. */
+export interface ServiceDepth {
+  offeringsTitle: string;
+  fit: { title: string; items: TitledText[] };
+  guide: { title: string; intro: string; items: TitledText[] };
+  process: { title: string; steps: TitledText[] };
+  proof?: { title: string; text: string; url?: string; urlLabel?: string };
+  faqs: { question: string; answer: string }[];
+  related: { label: string; href: string }[];
+}

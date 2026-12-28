@@ -222,9 +222,9 @@ export const DETAILED_SERVICES: Record<string, DetailedServiceContent> = {
   strategy: {
     id: 'strategy',
     title: 'Product Strategy',
-    heroTitle: 'Fractional CTO Leadership',
-    heroSubtitle: 'Don’t spend months building a product nobody wants. We validate your assumptions first.',
-    intro: 'Our strategy phase is designed to de-risk your investment. We act as your fractional CTO and Product Manager to align technology with business goals.',
+    heroTitle: 'Fractional CTO Services for Startups',
+    heroSubtitle: 'Get senior technical leadership and a clear product roadmap before you spend months building the wrong thing.',
+    intro: 'We act as your fractional CTO and product manager, connecting technology decisions to business goals. Together we test the assumptions behind your product, choose a sensible architecture, and define what to build first, so you commit your budget with fewer unknowns.',
     offerings: [
       { title: 'Discovery Workshops', description: 'Intensive sessions to map out user journeys, value propositions, and core feature sets.' },
       { title: 'Technical Feasibility', description: 'Assessing the right tech stack, third-party integrations, and architecture to ensure scalability.' },
@@ -242,9 +242,9 @@ export const DETAILED_SERVICES: Record<string, DetailedServiceContent> = {
   design: {
     id: 'design',
     title: 'Product Design',
-    heroTitle: 'Startup Product Design',
-    heroSubtitle: 'We craft intuitive, beautiful interfaces that turn visitors into loyal users.',
-    intro: 'Great technology fails without great usability. Our design process focuses on clarity, efficiency, and emotional connection.',
+    heroTitle: 'Startup Product Design & MVP Prototyping',
+    heroSubtitle: 'Turn an early idea into a product people can click through, understand, and test before you pay to build it.',
+    intro: 'Good technology fails when people cannot work out how to use it. We design the journeys, screens, and prototype for your startup product, then prepare a focused MVP scope that engineers can build from.',
     offerings: [
       { title: 'User Experience (UX)', description: 'Wireframing and user flows that ensure a seamless journey through your application.' },
       { title: 'User Interface (UI)', description: 'High-fidelity visual design that aligns with your brand identity and appeals to your target market.' },
@@ -257,14 +257,14 @@ export const DETAILED_SERVICES: Record<string, DetailedServiceContent> = {
       'Style Guide & Asset Library',
       'User Flow Diagrams'
     ],
-    cta: 'See Our Designs'
+    cta: 'Discuss Your Product Design'
   },
   development: {
     id: 'development',
     title: 'Engineering',
-    heroTitle: 'MVP & Product Engineering',
-    heroSubtitle: 'Robust, secure, and scalable code built by senior engineers who understand startups.',
-    intro: 'We don’t just write code; we architect systems. We focus on speed-to-market without accumulating crippling technical debt.',
+    heroTitle: 'MVP & Software Development for Startups',
+    heroSubtitle: 'Launch a focused first version with senior engineers who understand startups, then keep building on the same foundation.',
+    intro: 'We design and build web apps, mobile apps, APIs, and cloud infrastructure for startups. The aim is to reach real customers quickly without creating technical debt that blocks the next stage.',
     offerings: [
       { title: 'Web Application Development', description: 'Full-stack development using modern frameworks like React, Next.js, Node.js, and Python.' },
       { title: 'Mobile App Development', description: 'Cross-platform solutions (React Native, Flutter) to reach iOS and Android users simultaneously.' },
@@ -277,12 +277,12 @@ export const DETAILED_SERVICES: Record<string, DetailedServiceContent> = {
       'CI/CD Pipeline Setup',
       'Post-Launch Bug Support'
     ],
-    cta: 'Start Coding'
+    cta: 'Scope Your MVP'
   },
   funding: {
     id: 'funding',
     title: 'Fundraising',
-    heroTitle: 'Fundraising-Ready Product & Tech',
+    heroTitle: 'Fundraising Readiness & Technical Diligence',
     heroSubtitle: 'Build the case before you raise the round.',
     intro: 'We help founders become fundable before fundraising starts: clarify the product story, prepare the technical narrative, and identify relevant capital sources. When there is genuine fit, we make thoughtful introductions through the partner network we have built over time.',
     offerings: [
@@ -294,7 +294,7 @@ export const DETAILED_SERVICES: Record<string, DetailedServiceContent> = {
     deliverables: [
       'Refined Pitch Deck',
       'Investor Target List',
-      'Warm Introductions',
+      'Relevant Introductions, Where There Is Genuine Fit',
       'Fundraising Narrative Doc'
     ],
     cta: 'Talk To Us'

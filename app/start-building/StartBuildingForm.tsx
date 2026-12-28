@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Check } from 'lucide-react';
 import AnimatedGridPattern from '../../components/ui/AnimatedGridPattern';
 import { getTrackingAttribution } from '../../lib/trackingSession';
+import { buildQuestionnaireSummary, questionFieldName, QUESTIONNAIRES, type InquiryType } from '../../lib/questionnaires';
 import './StartBuildingForm.css';
 
 const STAGE_OPTIONS = [
@@ -13,6 +14,18 @@ const STAGE_OPTIONS = [
   { value: 'mvp', label: 'MVP' },
   { value: 'launched', label: 'Launched' },
   { value: 'scaling', label: 'Scaling' },
+];
+
+// Same backend values, minus the MVP stage, which does not apply to a brand.
+const MARKETING_STAGE_OPTIONS = [
+  { value: 'idea', label: 'Pre-launch' },
+  { value: 'launched', label: 'Launched' },
+  { value: 'scaling', label: 'Scaling' },
+];
+
+const INQUIRY_TYPES: { value: InquiryType; label: string }[] = [
+  { value: 'mvp', label: 'Build a product' },
+  { value: 'marketing', label: 'Grow a brand' },
 ];
 
 const ALLOWED_DECK_TYPES = [
@@ -44,7 +57,8 @@ const PHONE_MAX_LENGTH = 20;
 const STARTUP_NAME_MAX_LENGTH = 150;
 const INDUSTRY_MAX_LENGTH = 100;
 const DESCRIPTION_MIN_LENGTH = 10;
-const DESCRIPTION_MAX_LENGTH = 2000;
+// The API accepts 2000 characters. The rest is reserved for questionnaire answers.
+const DESCRIPTION_MAX_LENGTH = 1400;
 const HELP_MAX_LENGTH = 1000;
 
 const getResponseError = async (response: Response, fallback: string) => {
@@ -60,7 +74,9 @@ const StartBuildingForm: React.FC = () => {
   const searchParams = useSearchParams();
   const source = searchParams.get('ref') ?? 'start_building_page';
   const serviceHint = searchParams.get('service');
-  const isMarketingInquiry = source.startsWith('marketing');
+  const [inquiryType, setInquiryType] = useState<InquiryType>(source.startsWith('marketing') ? 'marketing' : 'mvp');
+  const isMarketingInquiry = inquiryType === 'marketing';
+  const stageOptions = isMarketingInquiry ? MARKETING_STAGE_OPTIONS : STAGE_OPTIONS;
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
@@ -194,7 +210,7 @@ const StartBuildingForm: React.FC = () => {
           startup_name: data.get('startup_name') || null,
           stage: data.get('stage') || null,
           industry: data.get('industry') || null,
-          building_description: data.get('building_description') || null,
+          building_description: `${description}\n\n${buildQuestionnaireSummary(inquiryType, data)}`,
           pitch_deck_key: pitchDeckKey,
           how_can_we_help: data.get('how_can_we_help') || null,
           source,
@@ -253,6 +269,18 @@ const StartBuildingForm: React.FC = () => {
                 <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
               </div>
 
+              <fieldset className="start-building-group start-building-choice">
+                <legend>What do you need help with?</legend>
+                <div className="start-building-options start-building-types">
+                  {INQUIRY_TYPES.map((type) => (
+                    <label key={type.value} className="start-building-option">
+                      <input type="radio" name="inquiry_type" value={type.value} checked={inquiryType === type.value} onChange={() => setInquiryType(type.value)} disabled={status === 'submitting'} />
+                      <span>{type.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
               <div className="start-building-group">
                 <p>01 · About you</p>
                 <div className="start-building-row">
@@ -266,19 +294,46 @@ const StartBuildingForm: React.FC = () => {
                 <p>02 · About the business</p>
                 <div className="start-building-row">
                   <label className="start-building-field"><span>{isMarketingInquiry ? 'Brand or business name' : 'Startup name'} <small>Optional</small></span><input type="text" name="startup_name" maxLength={STARTUP_NAME_MAX_LENGTH} disabled={status === 'submitting'} /></label>
-                  <label className="start-building-field"><span>Stage</span><select name="stage" defaultValue="" disabled={status === 'submitting'}><option value="" disabled>Select one</option>{STAGE_OPTIONS.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}</select></label>
+                  <label className="start-building-field"><span>Stage</span><select key={inquiryType} name="stage" defaultValue="" disabled={status === 'submitting'}><option value="" disabled>Select one</option>{stageOptions.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}</select></label>
                 </div>
-                <label className="start-building-field"><span>Industry <small>Optional</small></span><input type="text" name="industry" placeholder="e.g. HR tech, travel, wellness" maxLength={INDUSTRY_MAX_LENGTH} disabled={status === 'submitting'} /></label>
+                <label className="start-building-field"><span>Industry <small>Optional</small></span><input type="text" name="industry" placeholder={isMarketingInquiry ? 'e.g. fashion, nutrition, jewellery' : 'e.g. HR tech, travel, wellness'} maxLength={INDUSTRY_MAX_LENGTH} disabled={status === 'submitting'} /></label>
+              </div>
+
+              <div className="start-building-group" key={`questions-${inquiryType}`}>
+                <p>03 · {isMarketingInquiry ? 'Your marketing today' : 'Your product today'}</p>
+                <span className="start-building-hint">All optional. Answer what you can, and we’ll come better prepared.</span>
+                {QUESTIONNAIRES[inquiryType].map((question) => {
+                  const fieldName = questionFieldName(inquiryType, question.id);
+                  if (question.type === 'text') {
+                    return <label key={question.id} className="start-building-field"><span>{question.label}</span><input type="text" name={fieldName} placeholder={question.placeholder} maxLength={question.maxLength} disabled={status === 'submitting'} /></label>;
+                  }
+                  if (question.type === 'single') {
+                    return <label key={question.id} className="start-building-field"><span>{question.label}</span><select name={fieldName} defaultValue="" disabled={status === 'submitting'}><option value="">Select one</option>{question.options.map((option) => <option key={option} value={option}>{option}</option>)}</select></label>;
+                  }
+                  return (
+                    <fieldset key={question.id} className="start-building-choice">
+                      <legend>{question.label} <small>Choose any</small></legend>
+                      <div className="start-building-options">
+                        {question.options.map((option) => (
+                          <label key={option} className="start-building-option">
+                            <input type="checkbox" name={fieldName} value={option} disabled={status === 'submitting'} />
+                            <span>{option}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                  );
+                })}
               </div>
 
               <div className="start-building-group">
-                <p>03 · {isMarketingInquiry ? 'The growth opportunity' : 'The opportunity'}</p>
+                <p>04 · {isMarketingInquiry ? 'The growth opportunity' : 'The opportunity'}</p>
                 <label className="start-building-field"><span>{isMarketingInquiry ? 'What are you looking to grow?' : 'What are you building?'}</span><textarea name="building_description" rows={4} required minLength={DESCRIPTION_MIN_LENGTH} maxLength={DESCRIPTION_MAX_LENGTH} disabled={status === 'submitting'} /></label>
                 <label className="start-building-field"><span>How can we help? <small>Optional</small></span><textarea name="how_can_we_help" rows={3} maxLength={HELP_MAX_LENGTH} defaultValue={serviceHint ? `Interested in: ${serviceHint}` : ''} disabled={status === 'submitting'} /></label>
               </div>
 
               <div className="start-building-group start-building-upload">
-                <p>04 · Supporting material</p>
+                <p>05 · Supporting material</p>
                 <label className="start-building-field"><span>{isMarketingInquiry ? 'Brand deck or brief' : 'Pitch deck'} <small>Optional</small></span><input type="file" name="pitch_deck" accept=".pdf,.ppt,.pptx,.key" disabled={status === 'submitting'} /><span className="start-building-hint">PDF, PowerPoint, or Keynote · up to 20MB</span></label>
               </div>
 

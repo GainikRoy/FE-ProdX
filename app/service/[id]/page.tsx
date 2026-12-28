@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { DETAILED_SERVICES } from '../../../constants';
 import JsonLd from '../../../components/JsonLd';
+import { SERVICE_DEPTH } from '../../../lib/serviceDepth';
 import { absoluteUrl, buildPageMetadata, SERVICE_SEO } from '../../../lib/seo';
 import ServiceDetailView from './ServiceDetailView';
 
@@ -71,7 +72,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   return (
     <>
       <JsonLd data={schema} />
-      <ServiceDetailView service={service} />
+      <ServiceDetailView service={service} depth={SERVICE_DEPTH[id]} />
     </>
   );
 }
