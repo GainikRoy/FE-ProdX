@@ -1,46 +1,6 @@
-import React from 'react';
-
 export interface NavItem {
   label: string;
   href: string;
-  isExternal?: boolean; // For hash links on home page
-}
-
-export interface ProcessStep {
-  number: string;
-  title: string;
-  description: string;
-}
-
-export interface Feature {
-  title: string;
-  description: string;
-  icon?: React.ReactNode;
-}
-
-export interface ServiceColumn {
-  id: string; // Added for routing
-  title: string;
-  description: string;
-  details: string[];
-}
-
-export interface EngagementOption {
-  title: string;
-  subtitle: string;
-  features: string[];
-}
-
-export interface Symptom {
-  /** What the founder actually feels — experiential, second person. */
-  complaint: string;
-  /** The mechanism underneath it. */
-  cause: string;
-}
-
-export interface Contraindication {
-  condition: string;
-  advice: string;
 }
 
 export interface WorkProject {
@@ -78,7 +38,6 @@ export interface DetailedServiceContent {
   deliverables: string[];
   cta: string;
 }
-
 
 interface TitledText {
   title: string;

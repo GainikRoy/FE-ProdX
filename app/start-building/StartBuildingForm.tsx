@@ -5,8 +5,9 @@ import { useSearchParams } from 'next/navigation';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Check } from 'lucide-react';
 import AnimatedGridPattern from '../../components/ui/AnimatedGridPattern';
+import { insertRow, isSupabaseConfigured, uploadPitchDeck } from '../../lib/supabase';
 import { getTrackingAttribution } from '../../lib/trackingSession';
-import { buildQuestionnaireSummary, questionFieldName, QUESTIONNAIRES, type InquiryType } from '../../lib/questionnaires';
+import { QUESTIONNAIRES, type InquiryType } from '../../lib/questionnaires';
 import './StartBuildingForm.css';
 
 const STAGE_OPTIONS = [
@@ -21,21 +22,18 @@ const INQUIRY_TYPES: { value: InquiryType; label: string }[] = [
   { value: 'marketing', label: 'Grow a brand' },
 ];
 
-const ALLOWED_DECK_TYPES = [
-  'application/pdf',
-  'application/vnd.ms-powerpoint',
-  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-  'application/x-iwork-keynote-sffkeynote',
-];
-const ALLOWED_DECK_EXTENSIONS = ['pdf', 'ppt', 'pptx', 'key'];
+const DECK_TYPES: Record<string, string> = {
+  pdf: 'application/pdf',
+  ppt: 'application/vnd.ms-powerpoint',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  key: 'application/x-iwork-keynote-sffkeynote',
+};
 const MAX_DECK_SIZE_BYTES = 20 * 1024 * 1024;
-
-const API_URL = (process.env.NEXT_PUBLIC_INQUIRY_API_URL ?? '').replace(/\/+$/, '');
 
 const getFileExtension = (fileName: string) => fileName.split('.').pop()?.toLowerCase() ?? '';
 
 // HTML5 `type="email"` accepts single-label domains (e.g. "user@localhost"),
-// which the backend's email validator rejects. Require a dotted domain here too.
+// which the database rejects. Require a dotted domain here too.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMAIL_MAX_LENGTH = 254; // RFC 5321 max mailbox length
 
@@ -49,17 +47,7 @@ const PHONE_MAX_LENGTH = 20;
 
 const STARTUP_NAME_MAX_LENGTH = 150;
 const DESCRIPTION_MIN_LENGTH = 10;
-// The API accepts 2000 characters. The rest is reserved for questionnaire answers.
-const DESCRIPTION_MAX_LENGTH = 1600;
-
-const getResponseError = async (response: Response, fallback: string) => {
-  try {
-    const body = (await response.json()) as { message?: string; detail?: string; error?: string };
-    return body.message ?? body.detail ?? body.error ?? fallback;
-  } catch {
-    return fallback;
-  }
-};
+const DESCRIPTION_MAX_LENGTH = 2000;
 
 const StartBuildingForm: React.FC = () => {
   const searchParams = useSearchParams();
@@ -118,7 +106,7 @@ const StartBuildingForm: React.FC = () => {
       return;
     }
 
-    const description = String(data.get('building_description') ?? '').trim();
+    const description = String(data.get('description') ?? '').trim();
     if (description.length < DESCRIPTION_MIN_LENGTH || description.length > DESCRIPTION_MAX_LENGTH) {
       setStatus('error');
       setErrorMsg(`Please describe ${isMarketingInquiry ? 'what you want to grow' : "what you're building"} in ${DESCRIPTION_MIN_LENGTH}-${DESCRIPTION_MAX_LENGTH} characters.`);
@@ -134,10 +122,9 @@ const StartBuildingForm: React.FC = () => {
         setErrorMsg('The selected pitch deck file appears to be empty. Please choose a different file.');
         return;
       }
-      const extension = getFileExtension(file.name);
-      // Some browsers leave File.type blank for Keynote and PowerPoint files,
-      // so accept either a recognised MIME type or a recognised file extension.
-      if (!ALLOWED_DECK_TYPES.includes(file.type) && !ALLOWED_DECK_EXTENSIONS.includes(extension)) {
+      // Checked by extension because some browsers leave File.type blank for
+      // Keynote and PowerPoint files.
+      if (!DECK_TYPES[getFileExtension(file.name)]) {
         setStatus('error');
         setErrorMsg('Pitch deck must be a PDF, PowerPoint, or Keynote file.');
         return;
@@ -153,50 +140,43 @@ const StartBuildingForm: React.FC = () => {
     setErrorMsg('');
 
     try {
-      if (!API_URL) {
+      if (!isSupabaseConfigured) {
         throw new Error('The enquiry form is not configured yet. Please email us directly at hello@prodxstudio.com.');
       }
 
-      let pitchDeckKey: string | null = null;
+      let pitchDeckPath: string | null = null;
 
       if (hasFile && file) {
-        const uploadData = new FormData();
-        uploadData.set('file', file);
-
-        const uploadRes = await fetch(`${API_URL}/inbound/pitch-deck-upload`, {
-          method: 'POST',
-          body: uploadData,
-        });
+        const extension = getFileExtension(file.name);
+        pitchDeckPath = `${crypto.randomUUID()}.${extension}`;
+        const uploadRes = await uploadPitchDeck(pitchDeckPath, file, DECK_TYPES[extension]);
         if (!uploadRes.ok) {
-          throw new Error(await getResponseError(uploadRes, 'The pitch deck could not be uploaded. Please try again or submit without it.'));
+          throw new Error('The pitch deck could not be uploaded. Please try again or submit without it.');
         }
-        const { file_key: fileKey } = (await uploadRes.json()) as { file_key?: string };
-        if (!fileKey) throw new Error('The pitch deck upload did not return a file reference. Please try again.');
-        pitchDeckKey = fileKey;
       }
 
+      const optional = (field: string) => String(data.get(field) ?? '').trim() || null;
       const attribution = getTrackingAttribution();
-      const res = await fetch(`${API_URL}/inbound/founder-inquiry`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: data.get('name'),
-          email: data.get('email'),
-          whatsapp: data.get('whatsapp') || null,
-          startup_name: data.get('startup_name') || null,
-          stage: data.get('stage') || null,
-          industry: null,
-          building_description: `${description}\n\n${buildQuestionnaireSummary(inquiryType, data)}`,
-          pitch_deck_key: pitchDeckKey,
-          how_can_we_help: serviceHint ? `Interested in: ${serviceHint}`.slice(0, 200) : null,
-          source,
-          lead_id: attribution?.leadId ?? null,
-          tracking_session_id: attribution?.sessionId ?? null,
-        }),
+      // Fields that belong to the other enquiry type are not rendered, so they save as null.
+      const res = await insertRow('inquiries', {
+        inquiry_type: inquiryType,
+        name,
+        email,
+        whatsapp: whatsapp || null,
+        startup_name: startupName || null,
+        stage: optional('stage'),
+        brand_link: optional('brand_link'),
+        main_goal: optional('main_goal'),
+        description,
+        service_interest: serviceHint?.slice(0, 100) || null,
+        pitch_deck_path: pitchDeckPath,
+        source: source.slice(0, 100),
+        lead_id: attribution?.leadId ?? null,
+        tracking_session_id: attribution?.sessionId ?? null,
       });
 
       if (!res.ok) {
-        throw new Error(await getResponseError(res, 'Your enquiry could not be sent. Please try again or email us directly.'));
+        throw new Error('Your enquiry could not be sent. Please try again, or email us directly at hello@prodxstudio.com.');
       }
 
       setStatus('success');
@@ -266,20 +246,17 @@ const StartBuildingForm: React.FC = () => {
                       <label className="start-building-field"><span>Stage <small>Optional</small></span><select name="stage" defaultValue="" disabled={status === 'submitting'}><option value="">Select one</option>{STAGE_OPTIONS.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}</select></label>
                     </>
                   )}
-                  {QUESTIONNAIRES[inquiryType].map((question) => {
-                    const fieldName = questionFieldName(inquiryType, question.id);
-                    return (
-                      <label key={fieldName} className="start-building-field">
-                        <span>{question.label} <small>Optional</small></span>
-                        {question.type === 'text'
-                          ? <input type="text" name={fieldName} placeholder={question.placeholder} maxLength={question.maxLength} disabled={status === 'submitting'} />
-                          : <select name={fieldName} defaultValue="" disabled={status === 'submitting'}><option value="">Select one</option>{question.options.map((option) => <option key={option} value={option}>{option}</option>)}</select>}
-                      </label>
-                    );
-                  })}
+                  {QUESTIONNAIRES[inquiryType].map((question) => (
+                    <label key={question.id} className="start-building-field">
+                      <span>{question.label} <small>Optional</small></span>
+                      {question.type === 'text'
+                        ? <input type="text" name={question.id} placeholder={question.placeholder} maxLength={question.maxLength} disabled={status === 'submitting'} />
+                        : <select name={question.id} defaultValue="" disabled={status === 'submitting'}><option value="">Select one</option>{question.options.map((option) => <option key={option} value={option}>{option}</option>)}</select>}
+                    </label>
+                  ))}
                 </div>
 
-                <label className="start-building-field"><span>{isMarketingInquiry ? 'What do you want to grow?' : 'What are you building?'}</span><textarea name="building_description" rows={3} required minLength={DESCRIPTION_MIN_LENGTH} maxLength={DESCRIPTION_MAX_LENGTH} disabled={status === 'submitting'} /></label>
+                <label className="start-building-field"><span>{isMarketingInquiry ? 'What do you want to grow?' : 'What are you building?'}</span><textarea name="description" rows={3} required minLength={DESCRIPTION_MIN_LENGTH} maxLength={DESCRIPTION_MAX_LENGTH} disabled={status === 'submitting'} /></label>
                 <label className="start-building-field"><span>{isMarketingInquiry ? 'Brand deck or brief' : 'Pitch deck'} <small>Optional · PDF, PowerPoint, or Keynote, up to 20MB</small></span><input type="file" name="pitch_deck" accept=".pdf,.ppt,.pptx,.key" disabled={status === 'submitting'} /></label>
               </div>
 

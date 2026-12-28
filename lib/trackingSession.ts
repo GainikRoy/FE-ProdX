@@ -1,5 +1,5 @@
 export const TRACKING_COMPANY_KEY = 'prodx_attributed_company';
-export const TRACKING_SESSION_KEY = 'prodx_tracking_session';
+const TRACKING_SESSION_KEY = 'prodx_tracking_session';
 
 export function getOrCreateTrackingSessionId(): string {
   const existing = sessionStorage.getItem(TRACKING_SESSION_KEY);

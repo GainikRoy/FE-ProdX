@@ -2,27 +2,21 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { insertRow, isSupabaseConfigured } from '../lib/supabase';
 import { getOrCreateTrackingSessionId, TRACKING_COMPANY_KEY } from '../lib/trackingSession';
-
-const API_URL = (process.env.NEXT_PUBLIC_INQUIRY_API_URL ?? '').replace(/\/+$/, '');
 
 type EventType = 'page_view' | 'section_view' | 'form_page_view';
 
 function sendEvent(companyId: string, sessionId: string, eventType: EventType, path: string, sectionId?: string) {
-  if (!API_URL) return;
-  void fetch(`${API_URL}/inbound/website-event`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    keepalive: true,
-    body: JSON.stringify({
-      company_id: companyId,
-      session_id: sessionId,
-      event_type: eventType,
-      path,
-      section_id: sectionId ?? null,
-      referrer: document.referrer || null,
-    }),
-  }).catch(() => {
+  if (!isSupabaseConfigured) return;
+  void insertRow('website_events', {
+    company_id: companyId,
+    session_id: sessionId,
+    event_type: eventType,
+    path: path.slice(0, 2048),
+    section_id: sectionId ?? null,
+    referrer: document.referrer.slice(0, 2048) || null,
+  }, true).catch(() => {
     // Tracking must never interrupt navigation or the inquiry flow.
   });
 }
@@ -31,7 +25,7 @@ export default function WebsiteTracking() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const queryCompanyId = new URLSearchParams(window.location.search).get('cid')?.trim();
+    const queryCompanyId = new URLSearchParams(window.location.search).get('cid')?.trim().slice(0, 128);
     if (queryCompanyId) sessionStorage.setItem(TRACKING_COMPANY_KEY, queryCompanyId);
     const companyId = queryCompanyId || sessionStorage.getItem(TRACKING_COMPANY_KEY);
     if (!companyId) return;

@@ -1,5 +1,5 @@
 /* Inset shell so the dark closing card reads as a floating rounded surface —
-   same visual language as the navbar pill, Card, and Contraindications box —
+   same visual language as the navbar pill and Card —
    instead of an abrupt full-bleed dark bar cutting off the page. */
 .contact-shell {
   padding: 0 1.5rem 1.5rem;
@@ -122,11 +122,6 @@
   gap: 1rem;
   font-size: 0.85rem;
   color: rgba(245, 242, 236, 0.6);
-}
-
-.footer-links {
-  display: flex;
-  gap: 1.5rem;
 }
 
 .footer-note {

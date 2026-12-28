@@ -1,90 +1,13 @@
-import { NavItem, ProcessStep, Feature, ServiceColumn, EngagementOption, DetailedServiceContent, WorkProject, Symptom, Contraindication, MarketBrand } from './types';
+import type { NavItem, DetailedServiceContent, WorkProject, MarketBrand } from './types';
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '/', isExternal: false },
-  { label: 'Where We Enter', href: '/#where-we-enter', isExternal: true },
-  { label: 'What We Do', href: '/#roles', isExternal: true },
-  { label: 'Our Work', href: '/#work', isExternal: true },
-  { label: 'How We Work', href: '/#how-we-work', isExternal: true },
-  { label: 'Engagement', href: '/#engagement', isExternal: true },
-  { label: 'Contact', href: '/#contact', isExternal: true },
+  { label: 'Where We Enter', href: '/#where-we-enter' },
+  { label: 'What We Do', href: '/#roles' },
+  { label: 'Our Work', href: '/#work' },
+  { label: 'How We Work', href: '/#how-we-work' },
+  { label: 'Engagement', href: '/#engagement' },
+  { label: 'Contact', href: '/#contact' },
 ];
-
-export const HERO_CONTENT = {
-  title: "Your product & technology team—before you build one.",
-  subtitle: "CTO-level direction, product thinking, and senior engineering in one embedded team.",
-  cta: "Scope my product"
-};
-
-export const ABOUT_CONTENT = {
-  title: "Your product studio",
-  description: "Building a startup asks a lot of you. We bring together former founders, CTOs, and product engineers to help turn an early idea into a product you can grow with. From the first decision to the first launch, we work alongside you.",
-  tagline: "Your vision, brought to life together."
-};
-
-
-export const SYMPTOMS_CONTENT = {
-  eyebrow: "Common challenges",
-  title: "Does any of this feel familiar?",
-  subtitle: "These are common moments for founders navigating an early product. A clearer path is possible."
-};
-
-export const SYMPTOMS: Symptom[] = [
-  {
-    complaint: "It is hard to see how the product is really progressing.",
-    cause: "Without shared ownership and a clear baseline, progress can be difficult to measure beyond status updates."
-  },
-  {
-    complaint: "New features are taking more effort than expected.",
-    cause: "Early shortcuts can gradually add complexity, making each new step feel heavier over time."
-  },
-  {
-    complaint: "The build is moving forward, but it no longer feels quite right.",
-    cause: "A brief is only a starting point. The strongest products make room for thoughtful questions as the work takes shape."
-  },
-  {
-    complaint: "You are investing before you have enough evidence to feel confident.",
-    cause: "Building an in-house team takes time and commitment before there is a product to test with customers or share with investors."
-  }
-];
-
-/**
- * Clinical frame, part two: CONTRAINDICATIONS.
- *
- * Rendered as a boxed warning. This is the section that does the persuading —
- * nobody reads a drug label's exclusions and feels they are being sold to.
- */
-export const CONTRA_CONTENT = {
-  eyebrow: "A good fit",
-  title: "When we may not be the right partner",
-  footnote: "An early conversation helps us both decide whether there is a useful way to work together. If there is a better path for you, we’ll be candid about it."
-};
-
-export const CONTRAINDICATIONS: Contraindication[] = [
-  {
-    condition: "You already have a technical co-founder",
-    advice: "If your team already has strong technical leadership, an internal hire or specialist support may be a better fit than a product-studio partnership."
-  },
-  {
-    condition: "You want a spec executed exactly as written",
-    advice: "Our process is most valuable when there is room to explore priorities together. If every detail is already settled, a delivery-focused team may serve you better."
-  },
-  {
-    condition: "You need seats inside your process",
-    advice: "We work as a focused team around a shared outcome. For embedded staff augmentation, a different model is likely to be more useful."
-  },
-  {
-    condition: "You are still looking for the idea",
-    advice: "We can help test and shape a promising direction. If you are still exploring possibilities, an idea-discovery phase may be the best place to begin."
-  }
-];
-
-export const WORK_CONTENT = {
-  eyebrow: "Selected work",
-  title: "Products and platforms we’ve helped bring to market",
-  subtitle: "From founder-led products to multi-brand commerce, each engagement began with a different challenge and a shared ambition to make progress.",
-  footnote: "A selection of work across wellness, hiring, travel, and direct-to-consumer commerce."
-};
 
 export const WORK_PROJECTS: WorkProject[] = [
   {
@@ -191,33 +114,6 @@ export const MARKET_BRANDS: MarketBrand[] = [
   { name: 'Cherish Jewels', sector: 'D2C Commerce', url: 'https://cherishjewels.in/', logo: '/brands/cherish-jewels.webp', mark: 'C' },
 ];
 
-export const SERVICES: ServiceColumn[] = [
-  {
-    id: 'strategy',
-    title: "Strategy",
-    description: "We help you clarify your idea, focus your MVP, and plan a practical technical path to market.",
-    details: ["Product Discovery", "Technical Feasibility", "Roadmapping"]
-  },
-  {
-    id: 'design',
-    title: "Design",
-    description: "Human-centred design that makes your product easier to understand and use. We prototype early to learn before development begins.",
-    details: ["UI/UX Design", "Prototyping", "User Testing"]
-  },
-  {
-    id: 'development',
-    title: "Development",
-    description: "Thoughtful engineering for scalable, secure applications, built with modern technology and your next stage in mind.",
-    details: ["Web & Mobile Apps", "MVP Development", "Scalable Architecture"]
-  },
-  {
-    id: 'funding',
-    title: "Fundraising",
-    description: "Capital readiness and relevant introductions through trusted partners—grounded in the product, traction, and stage you are actually at.",
-    details: ["Funding-Source Mapping", "Pitch & Narrative Support", "Relevant Partner Introductions"]
-  }
-];
-
 export const DETAILED_SERVICES: Record<string, DetailedServiceContent> = {
   strategy: {
     id: 'strategy',
@@ -300,60 +196,6 @@ export const DETAILED_SERVICES: Record<string, DetailedServiceContent> = {
     cta: 'Talk To Us'
   }
 };
-
-export const PROCESS_STEPS: ProcessStep[] = [
-  { number: "01", title: "Discover", description: "We learn about your business, customers, and goals, then define a focused MVP and a clear way forward." },
-  { number: "02", title: "Design", description: "We create detailed prototypes so you can see, discuss, and refine the product before development begins." },
-  { number: "03", title: "Build", description: "We work in steady, collaborative sprints, sharing progress often and learning from real users along the way." },
-  { number: "04", title: "Launch", description: "We take care of deployment and infrastructure, then support a thoughtful handover when you are ready to grow in-house." },
-];
-
-/**
- * Written as disclosure, not as an offer. Subtitles state the CONDITION under
- * which each model applies rather than recommending one ("Best for...").
- */
-export const ENGAGEMENT_CONTENT = {
-  eyebrow: "Ways to work together",
-  title: "Flexible engagement models",
-  subtitle: "In every model, you own the code, IP, and designs from day one."
-};
-
-export const ENGAGEMENT_MODELS: EngagementOption[] = [
-  {
-    title: "Project",
-    subtitle: "For a clearly defined outcome",
-    features: ["Product Discovery", "MVP or Prototype", "Architecture Project", "Product Rebuild"]
-  },
-  {
-    title: "Embedded Team",
-    subtitle: "For ongoing product and technology ownership",
-    features: ["CTO Leadership", "Product Direction", "Senior Engineering", "Continuous Iteration"]
-  },
-  {
-    title: "Co-Build",
-    subtitle: "For select long-term partnerships",
-    features: ["Reduced cash, in exchange for a stake in the outcome", "Long-term Commitment", "CTO-as-a-Service"]
-  }
-];
-
-export const WHY_US: Feature[] = [
-  {
-    title: "Founder perspective",
-    description: "Having built companies ourselves, we understand the care and trade-offs behind every early decision."
-  },
-  {
-    title: "Thoughtful momentum",
-    description: "We share progress regularly, helping you learn from real users and make informed decisions as the product evolves."
-  },
-  {
-    title: "Focused by design",
-    description: "We prioritise the features that create the most value, keeping the product clear and purposeful."
-  },
-  {
-    title: "Clear ownership",
-    description: "You own the code, IP, and designs from day one."
-  }
-];
 
 export const CONTACT_INFO = {
   email: "hello@prodxstudio.com",

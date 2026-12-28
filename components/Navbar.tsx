@@ -19,17 +19,15 @@ const Navbar: React.FC = () => {
   const isProductPage = pathname === '/' || pathname === '/product-incubator';
   const isMarketingPage = pathname === '/marketing';
   const isStartBuildingPage = pathname === '/start-building';
-  const productNavItems = NAV_ITEMS;
   const navItems = isMarketingPage
     ? [
-        { label: 'Growth Pattern', href: '/marketing#growth-pattern', isExternal: true },
-        { label: 'What We Do', href: '/marketing#what-we-do', isExternal: true },
-        { label: 'Brands', href: '/marketing#brands', isExternal: true },
-        { label: 'How We Grow', href: '/marketing#how-we-grow', isExternal: true },
-        { label: 'Engagement', href: '/marketing#engagement', isExternal: true },
+        { label: 'Growth Pattern', href: '/marketing#growth-pattern' },
+        { label: 'What We Do', href: '/marketing#what-we-do' },
+        { label: 'Brands', href: '/marketing#brands' },
+        { label: 'How We Grow', href: '/marketing#how-we-grow' },
+        { label: 'Engagement', href: '/marketing#engagement' },
       ]
-    : productNavItems;
-  const pageNavItems = navItems.filter((item) => item.label !== 'Home');
+    : NAV_ITEMS;
   const logoHref = isMarketingPage ? '/marketing' : '/';
 
   useEffect(() => {
@@ -56,9 +54,9 @@ const Navbar: React.FC = () => {
     };
   }, [isEcosystemOpen]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLElement>, href: string, isExternal?: boolean) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLElement>, href: string) => {
     setIsMobileMenuOpen(false);
-    if (isExternal && href.includes('#') && href.split('#')[0] === pathname) {
+    if (href.includes('#') && href.split('#')[0] === pathname) {
       const targetId = href.split('#')[1];
       const element = document.getElementById(targetId);
       if (element) {
@@ -101,17 +99,11 @@ const Navbar: React.FC = () => {
         </button>
 
         <div className="nav-links">
-          {pageNavItems.map((item) =>
-            item.isExternal ? (
-              <a key={item.label} href={item.href} className="nav-item" onClick={(e) => handleNavClick(e, item.href, true)}>
-                {item.label}
-              </a>
-            ) : (
-              <Link key={item.label} href={item.href} className="nav-item">
-                {item.label}
-              </Link>
-            )
-          )}
+          {navItems.map((item) => (
+            <a key={item.label} href={item.href} className="nav-item" onClick={(e) => handleNavClick(e, item.href)}>
+              {item.label}
+            </a>
+          ))}
         </div>
 
         <Link href={`/start-building?ref=${isMarketingPage ? 'marketing_navbar' : 'navbar'}`} className="ui-btn ui-btn-primary nav-cta">Scope my product</Link>
@@ -145,17 +137,11 @@ const Navbar: React.FC = () => {
               </div>
               <div className="mobile-page-nav">
               <p className="mobile-menu-label">On this page</p>
-              {pageNavItems.map((item) =>
-                item.isExternal ? (
-                  <a key={item.label} href={item.href} onClick={(e) => handleNavClick(e, item.href, true)} className="mobile-link">
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link key={item.label} href={item.href} onClick={() => setIsMobileMenuOpen(false)} className="mobile-link">
-                    {item.label}
-                  </Link>
-                )
-              )}
+              {navItems.map((item) => (
+                <a key={item.label} href={item.href} onClick={(e) => handleNavClick(e, item.href)} className="mobile-link">
+                  {item.label}
+                </a>
+              ))}
               </div>
               <Link href={`/start-building?ref=${isMarketingPage ? 'marketing_navbar_mobile' : 'navbar-mobile'}`} onClick={() => setIsMobileMenuOpen(false)} className="ui-btn ui-btn-primary mobile-cta">Scope my product</Link>
             </Dialog.Content>
