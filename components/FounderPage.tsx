@@ -158,7 +158,7 @@ const FounderPage: React.FC = () => (
       <AnimatedGridPattern className="founder-hero-magic-grid" />
       <div className="founder-hero-orbit" aria-hidden="true"><span /><span /><span /></div>
       <div className="container founder-hero-inner">
-        <BlurFade delay={0.05}>
+        <BlurFade delay={0.05} fade={false}>
           <p className="founder-kicker"><span className="signal-dot" /> Product Incubator · Embedded product & technology</p>
         </BlurFade>
         <h1 id="founder-hero-title">
@@ -166,7 +166,7 @@ const FounderPage: React.FC = () => (
           <BlurFade delay={0.2} fade={false}><span>&amp; product team</span></BlurFade>{' '}
           <BlurFade delay={0.28} fade={false}><em>for startups.</em></BlurFade>
         </h1>
-        <BlurFade delay={0.38} className="founder-hero-copy">
+        <BlurFade delay={0.38} fade={false} className="founder-hero-copy">
           <p>Startup product development, before you build the team in-house. ProdX embeds as your fractional CTO, product, and senior engineering team, from idea and MVP development to a product that scales.</p>
           <div className="founder-hero-actions">
             <Link href="/start-building?ref=hero" className="founder-primary-cta">Scope my product <ArrowRight size={18} /></Link>
@@ -185,7 +185,7 @@ const FounderPage: React.FC = () => (
         <div className="brand-list brand-marquee-list">
           {MARKET_BRANDS.map((brand) => (
             <a key={brand.name} className="brand-lockup" href={brand.url} target="_blank" rel="noopener noreferrer">
-              <span className="brand-mark" aria-hidden="true"><span>{brand.mark}</span><img src={brand.logo} alt="" width="44" height="44" /></span>
+              <span className="brand-mark" aria-hidden="true"><span>{brand.mark}</span><img src={brand.logo} alt="" width="44" height="44" loading="lazy" decoding="async" /></span>
               <span className="brand-name">{brand.name}</span>
             </a>
           ))}
